@@ -23,7 +23,7 @@ var lyr_GoogleSatellite_1 = new ol.layer.Tile({
     })
 });
 
-// 1. Estados | Regiões
+// 1. Grandes Regiões
 var format_GrandesRegies_2 = new ol.format.GeoJSON();
 var features_GrandesRegies_2 = format_GrandesRegies_2.readFeatures(json_GrandesRegies_2, {
     dataProjection: 'EPSG:4326',
@@ -37,9 +37,9 @@ var lyr_GrandesRegies_2 = new ol.layer.Vector({
     declutter: false,
     source: jsonSource_GrandesRegies_2,
     style: style_GrandesRegies_2,
-    popuplayertitle: 'Estados | Regiões',
+    popuplayertitle: 'Grandes Regiões',
     interactive: true,
-    title: 'Estados | Regiões'
+    title: 'Grandes Regiões'
 });
 
 // 2. Unidades Descentralizadas de Reciclagem (UDR)
@@ -144,20 +144,25 @@ var layersList = [
     lyr_Incinerador_6
 ];
 
+// Configuração dos popups e atributos de cada camada
 lyr_GrandesRegies_2.set('fieldAliases', {'ID': 'ID', 'NOME1': 'Região', 'NOME2': 'Região (Maiúsculo)', 'SIGLA': 'Sigla'});
-lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'NOME': 'Unidade (UDR)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'TIPO': 'Tipo'});
-lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'NOME': 'Central (CRA)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site', 'TIPO': 'Tipo'});
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'TIPO': 'Tipo'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'TIPO': 'Tipo'});
 lyr_ManufaturaReversa_5.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
 lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
 
 lyr_GrandesRegies_2.set('fieldImages', {'ID': 'Hidden', 'NOME1': 'TextEdit', 'NOME2': 'Hidden', 'SIGLA': 'TextEdit'});
-lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'TIPO': 'TextEdit'});
-lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit', 'TIPO': 'TextEdit'});
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'TIPO': 'TextEdit'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'TIPO': 'TextEdit'});
 lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
 lyr_GrandesRegies_2.set('fieldLabels', {'ID': 'hidden field', 'NOME1': 'header label', 'NOME2': 'hidden field', 'SIGLA': 'inline label'});
-lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldLabels', {'id': 'hidden field', 'nome': 'header label', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'TIPO': 'inline label'});
-lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldLabels', {'id': 'hidden field', 'nome': 'header label', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label', 'TIPO': 'inline label'});
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldLabels', {'id': 'hidden field', 'nome': 'header label', 'TIPO': 'inline label'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldLabels', {'id': 'hidden field', 'nome': 'header label', 'TIPO': 'inline label'});
 lyr_ManufaturaReversa_5.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label'});
 lyr_Incinerador_6.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label'});
+
+lyr_Incinerador_6.on('precompose', function(evt) {
+    evt.context.globalCompositeOperation = 'normal';
+});
