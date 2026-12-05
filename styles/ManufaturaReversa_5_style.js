@@ -9,10 +9,11 @@ var style_ManufaturaReversa_5 = function(feature, resolution){
     }
     var style = [ new ol.style.Style({
         image: new ol.style.Icon({
+            imgSize: [256, 256],
+            scale: 0.15,
             anchor: [0.5, 0.5],
             anchorXUnits: "fraction",
             anchorYUnits: "fraction",
-            scale: 0.25,
             src: "https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/MR_.png"
         }),
         text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth)
