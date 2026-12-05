@@ -8,6 +8,7 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link href="resources/ol-geocoder.min.css" rel="stylesheet">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
@@ -118,7 +119,7 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" posicionado abaixo da lupa */
+        /* Botão "i" logo abaixo da lupa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -219,42 +220,26 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Controle de Camadas à Direita */
-        .pnud-layers-panel {
-            position: absolute;
-            top: 0.6em;
-            right: 0.6em;
-            width: 290px;
-            max-width: calc(100vw - 1.5em);
-            background: rgba(255, 255, 255, 0.97);
-            border: 1px solid var(--pnud-cinza-borda);
-            border-top: 3px solid var(--pnud-verde-medio);
-            border-radius: 6px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+        /* Painel de Controle de Camadas à Direita (LayerSwitcher) */
+        .ol-layerswitcher {
+            top: 0.6em !important;
+            right: 0.6em !important;
+            left: auto !important;
             z-index: 1000;
-            font-size: 12.5px;
         }
-        .pnud-layers-header {
-            background-color: var(--pnud-verde-suave);
-            color: var(--pnud-verde-escuro);
-            padding: 7px 11px;
-            font-weight: bold;
-            font-size: 13px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--pnud-cinza-borda);
-            border-radius: 4px 4px 0 0;
-            cursor: pointer;
-            user-select: none;
+        .ol-layerswitcher .panel {
+            border: 1px solid var(--pnud-cinza-borda) !important;
+            border-top: 3px solid var(--pnud-verde-medio) !important;
+            border-radius: 6px !important;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.16) !important;
+            font-family: Calibri, sans-serif !important;
+            font-size: 12.5px !important;
+            padding: 8px 12px !important;
+            background: rgba(255, 255, 255, 0.97) !important;
+            max-height: 75vh;
+            overflow-y: auto;
+            display: block !important;
         }
-        .pnud-layers-body { padding: 10px 12px; max-height: 70vh; overflow-y: auto; }
-        .pnud-layer-item {
-            display: flex; align-items: center; margin-bottom: 8px;
-            font-size: 12px; cursor: pointer; color: var(--pnud-texto);
-        }
-        .pnud-layer-item input { margin-right: 8px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
-        .pnud-layer-item img { width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; }
 
         /* Popups */
         .ol-popup {
@@ -367,17 +352,6 @@
                 </div>
             </div>
 
-            <!-- Painel de Camadas Personalizado à Direita -->
-            <div class="pnud-layers-panel" id="pnudLayersPanel">
-                <div class="pnud-layers-header" id="toggleLayersPanel">
-                    <span><i class="fas fa-layer-group"></i> Camadas do Mapa</span>
-                    <button class="pnud-toggle-icon" id="layersToggleIcon" type="button">−</button>
-                </div>
-                <div class="pnud-layers-body" id="pnudLayersBody">
-                    <!-- Preenchido dinamicamente via JS -->
-                </div>
-            </div>
-
             <div id="popup" class="ol-popup">
                 <a href="#" id="popup-closer" class="ol-popup-closer"></a>
                 <div id="popup-content"></div>
@@ -459,7 +433,7 @@
                 }
             });
 
-            // 2. Painéis Minimizáveis
+            // 2. Painel de Consulta Minimizável
             const searchPanel = document.getElementById('pnudSearchPanel');
             const toggleSearchBtn = document.getElementById('toggleSearchPanel');
             const searchToggleIcon = document.getElementById('searchToggleIcon');
@@ -467,15 +441,6 @@
             toggleSearchBtn.addEventListener('click', function() {
                 searchPanel.classList.toggle('minimized');
                 searchToggleIcon.innerHTML = searchPanel.classList.contains('minimized') ? '+' : '−';
-            });
-
-            const layersPanel = document.getElementById('pnudLayersPanel');
-            const toggleLayersBtn = document.getElementById('toggleLayersPanel');
-            const layersToggleIcon = document.getElementById('layersToggleIcon');
-
-            toggleLayersBtn.addEventListener('click', function() {
-                layersPanel.classList.toggle('minimized');
-                layersToggleIcon.innerHTML = layersPanel.classList.contains('minimized') ? '+' : '−';
             });
 
             // 3. Camada de Destaque Visual (Highlight)
@@ -562,43 +527,8 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Automático do Painel de Camadas à Direita
-            const layersBody = document.getElementById('pnudLayersBody');
-            function buildCustomLayerSwitcher() {
-                if (!layersBody || typeof layersList === 'undefined') return;
-                layersBody.innerHTML = '';
-
-                const nativeSwitcher = document.querySelector('.ol-layerswitcher');
-                if (nativeSwitcher) nativeSwitcher.style.display = 'none';
-
-                layersList.forEach((lyr) => {
-                    if (!lyr) return;
-                    const title = lyr.get('title');
-                    if (!title || title.includes('Mapa base')) return;
-
-                    const div = document.createElement('label');
-                    div.className = 'pnud-layer-item';
-
-                    const chk = document.createElement('input');
-                    chk.type = 'checkbox';
-                    chk.checked = lyr.getVisible();
-
-                    chk.addEventListener('change', function() {
-                        lyr.setVisible(chk.checked);
-                    });
-
-                    const span = document.createElement('span');
-                    span.innerHTML = title;
-
-                    div.appendChild(chk);
-                    div.appendChild(span);
-                    layersBody.appendChild(div);
-                });
-            }
-
             window.addEventListener('load', function() {
                 setTimeout(function() {
-                    buildCustomLayerSwitcher();
                     updateFieldOptions();
                 }, 600);
             });
