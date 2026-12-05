@@ -143,7 +143,7 @@
         /* Painéis Arrastáveis (Draggable) */
         .pnud-draggable-panel {
             position: absolute;
-            width: 310px;
+            width: 320px;
             max-width: calc(100vw - 2em);
             background: rgba(255, 255, 255, 0.98);
             border: 1px solid var(--pnud-cinza-borda);
@@ -229,10 +229,13 @@
         }
 
         .pnud-layer-item {
-            display: flex; align-items: center; margin-bottom: 8px;
-            font-size: 12.5px; cursor: pointer; color: var(--pnud-texto); font-weight: 500;
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+            font-size: 12.5px; color: var(--pnud-texto); font-weight: 500;
         }
+        .pnud-layer-left { display: flex; align-items: center; cursor: pointer; flex-grow: 1; }
         .pnud-layer-item input { margin-right: 8px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
+        .pnud-legend-icon { width: 20px; height: 20px; object-fit: contain; margin-left: 6px; flex-shrink: 0; }
+        .pnud-legend-poly { width: 16px; height: 12px; background: rgba(56, 113, 9, 0.4); border: 1.5px solid #387109; margin-left: 8px; border-radius: 2px; flex-shrink: 0; }
 
         /* Popups */
         .ol-popup {
@@ -276,7 +279,7 @@
             margin: 12px 0;
             font-size: 13px;
         }
-        .program-info-box a { color: var(--pnud-verde-medio); font-weight: 600; text-decoration: none; }
+        .program-info-box a { color: var(--pnud-verde-medio); font-weight: 600; text-decoration: none; word-break: break-all; }
         .program-info-box a:hover { text-decoration: underline; }
 
         .credits-plain {
@@ -293,7 +296,7 @@
     <body>
         <!-- Banner Superior -->
         <div class="banner-container">
-            <a href="https://www.protocolodemontreal.org.br/site/" target="_blank">
+            <a href="https://www.protocolodemontreal.org.br/index.php?option=com_content&view=article&id=391&Itemid=279" target="_blank">
                 <img src="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/banner_pq.png" alt="Programa Brasileiro de Eliminação dos HCFCs - Protocolo de Montreal">
             </a>
         </div>
@@ -357,7 +360,7 @@
                     </div>
                 </div>
                 <div class="pnud-panel-body" id="pnudLayersBody">
-                    <!-- Preenchido dinamicamente via JS -->
+                    <!-- Preenchido dinamicamente com legendas visuais via JS -->
                 </div>
             </div>
 
@@ -367,7 +370,7 @@
             </div>
         </div>
 
-        <!-- Modal "i" (Aberto por padrão) -->
+        <!-- Modal "i" (Aberto por padrão) com URL atualizada -->
         <div class="info-modal" id="infoModal">
             <div class="info-modal-content">
                 <span class="info-modal-close" id="closeInfoModal">×</span>
@@ -376,7 +379,7 @@
                 <p>Este webmap apresenta a distribuição espacial das Unidades Descentralizadas de Reciclagem (UDR), Centrais de Regeneração e Armazenamento (CRA), unidades de Manufatura Reversa, Incineradores e a divisão por Estados e Regiões do Brasil.</p>
                 
                 <div class="program-info-box">
-                    <strong>Site oficial:</strong> <a href="https://www.protocolodemontreal.org.br/site/" target="_blank">https://www.protocolodemontreal.org.br/site/</a><br>
+                    <strong>Site oficial:</strong> <a href="https://www.protocolodemontreal.org.br/index.php?option=com_content&view=article&id=391&Itemid=279" target="_blank">https://www.protocolodemontreal.org.br/index.php?option=com_content&view=article&id=391&Itemid=279</a><br>
                     <strong>E-mail:</strong> <a href="mailto:contato@protocolodemontreal.org.br">contato@protocolodemontreal.org.br</a>
                 </div>
 
@@ -390,7 +393,7 @@
         <footer>
             E-mail: <a href="mailto:contato@protocolodemontreal.org.br">contato@protocolodemontreal.org.br</a>  | 
             Tel: +55 (61) 3038 9007  | 
-            Site: <a href="https://www.protocolodemontreal.org.br/site/" target="_blank">https://www.protocolodemontreal.org.br/site/</a>  | 
+            Site: <a href="https://www.protocolodemontreal.org.br/index.php?option=com_content&view=article&id=391&Itemid=279" target="_blank">Portal Protocolo de Montreal</a>  | 
             © Todos os direitos reservados.
         </footer>
 
@@ -422,7 +425,7 @@
 
         <script>
         (function() {
-            // 1. Modal "i" e Gatilho de Atualização do Tamanho do Mapa ao Fechar
+            // 1. Modal "i"
             const modal = document.getElementById('infoModal');
             const openBtn = document.getElementById('openInfoModal');
             const closeBtn = document.getElementById('closeInfoModal');
@@ -431,9 +434,7 @@
                 modal.style.display = 'none';
                 openBtn.classList.remove('active');
                 if (typeof map !== 'undefined') {
-                    setTimeout(function() {
-                        map.updateSize();
-                    }, 100);
+                    setTimeout(function() { map.updateSize(); }, 100);
                 }
             }
 
@@ -443,18 +444,7 @@
             });
             closeBtn.addEventListener('click', handleModalClose);
             window.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    handleModalClose();
-                }
-            });
-
-            // Executa o updateSize inicial ao carregar a página com o modal aberto por padrão
-            window.addEventListener('load', function() {
-                if (typeof map !== 'undefined') {
-                    setTimeout(function() {
-                        map.updateSize();
-                    }, 250);
-                }
+                if (e.target === modal) { handleModalClose(); }
             });
 
             // 2. Funcionalidade de Arrastar Painéis e Minimizar
@@ -588,19 +578,29 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Automático do Painel de Camadas à Direita
+            // 5. Preenchimento Automático do Painel de Camadas à Direita com Legendas Visuais
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
                 layersBody.innerHTML = '';
+
+                const iconMap = {
+                    'Unidades Descentralizadas de Reciclagem (UDR)': 'https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/logo_HCFCs.png',
+                    'Centrais de Regeneração e Armazenamento': 'https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/logo_CRA_vermelho.png',
+                    'Manufatura Reversa': 'https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/MR_.png',
+                    'Incinerador': 'https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/logo_incinerador_.png'
+                };
 
                 layersList.forEach((lyr) => {
                     if (!lyr) return;
                     const title = lyr.get('title');
                     if (!title || title.includes('Mapa base')) return;
 
-                    const div = document.createElement('label');
+                    const div = document.createElement('div');
                     div.className = 'pnud-layer-item';
+
+                    const labelLeft = document.createElement('label');
+                    labelLeft.className = 'pnud-layer-left';
 
                     const chk = document.createElement('input');
                     chk.type = 'checkbox';
@@ -613,8 +613,21 @@
                     const span = document.createElement('span');
                     span.innerHTML = title;
 
-                    div.appendChild(chk);
-                    div.appendChild(span);
+                    labelLeft.appendChild(chk);
+                    labelLeft.appendChild(span);
+                    div.appendChild(labelLeft);
+
+                    if (iconMap[title]) {
+                        const img = document.createElement('img');
+                        img.className = 'pnud-legend-icon';
+                        img.src = iconMap[title];
+                        div.appendChild(img);
+                    } else if (title.includes('Regiões')) {
+                        const polyBox = document.createElement('div');
+                        polyBox.className = 'pnud-legend-poly';
+                        div.appendChild(polyBox);
+                    }
+
                     layersBody.appendChild(div);
                 });
             }
