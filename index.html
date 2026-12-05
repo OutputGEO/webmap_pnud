@@ -8,7 +8,6 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link href="resources/ol-geocoder.min.css" rel="stylesheet">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
@@ -220,26 +219,42 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Controle de Camadas à Direita (LayerSwitcher) */
-        .ol-layerswitcher {
-            top: 0.6em !important;
-            right: 0.6em !important;
-            left: auto !important;
+        /* Painel de Controle de Camadas à Direita (Completamente Estilizado e Profissional) */
+        .pnud-layers-panel {
+            position: absolute;
+            top: 0.6em;
+            right: 0.6em;
+            width: 300px;
+            max-width: calc(100vw - 1.5em);
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid var(--pnud-cinza-borda);
+            border-top: 3px solid var(--pnud-verde-medio);
+            border-radius: 6px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
             z-index: 1000;
+            font-size: 12.5px;
         }
-        .ol-layerswitcher .panel {
-            border: 1px solid var(--pnud-cinza-borda) !important;
-            border-top: 3px solid var(--pnud-verde-medio) !important;
-            border-radius: 6px !important;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.16) !important;
-            font-family: Calibri, sans-serif !important;
-            font-size: 12.5px !important;
-            padding: 8px 12px !important;
-            background: rgba(255, 255, 255, 0.97) !important;
-            max-height: 75vh;
-            overflow-y: auto;
-            display: block !important;
+        .pnud-layers-header {
+            background-color: var(--pnud-verde-suave);
+            color: var(--pnud-verde-escuro);
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--pnud-cinza-borda);
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            user-select: none;
         }
+        .pnud-layers-header span i { margin-right: 6px; color: var(--pnud-verde-medio); }
+        .pnud-layers-body { padding: 10px 14px; max-height: 70vh; overflow-y: auto; }
+        .pnud-layer-item {
+            display: flex; align-items: center; margin-bottom: 10px;
+            font-size: 12.5px; cursor: pointer; color: var(--pnud-texto); font-weight: 500;
+        }
+        .pnud-layer-item input { margin-right: 10px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
 
         /* Popups */
         .ol-popup {
@@ -312,7 +327,7 @@
                 <button class="pnud-tool-btn" id="openInfoModal" title="Informações sobre o Programa">i</button>
             </div>
 
-            <!-- Painel de Consulta por Feições e Variáveis -->
+            <!-- Painel de Consulta por Feições e Variáveis (Sem a camada de Estados/UFs) -->
             <div class="pnud-search-panel" id="pnudSearchPanel">
                 <div class="pnud-search-header" id="toggleSearchPanel" title="Minimizar ou expandir consulta">
                     <span><i class="fas fa-search"></i> Consulta de Feições e Variáveis</span>
@@ -327,7 +342,6 @@
                             <option value="CRA">Centrais de Regeneração e Armazenamento</option>
                             <option value="MR">Manufatura Reversa</option>
                             <option value="INC">Incinerador</option>
-                            <option value="REG">Estados | Regiões</option>
                         </select>
                     </div>
                     <div class="pnud-form-group">
@@ -349,6 +363,17 @@
                     <div class="pnud-results-box" id="searchResults">
                         <div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Painel de Camadas Personalizado à Direita -->
+            <div class="pnud-layers-panel" id="pnudLayersPanel">
+                <div class="pnud-layers-header" id="toggleLayersPanel">
+                    <span><i class="fas fa-layer-group"></i> Camadas do Mapa</span>
+                    <button class="pnud-toggle-icon" id="layersToggleIcon" type="button">−</button>
+                </div>
+                <div class="pnud-layers-body" id="pnudLayersBody">
+                    <!-- Preenchido dinamicamente via JS -->
                 </div>
             </div>
 
@@ -386,7 +411,7 @@
             © Todos os direitos reservados.
         </footer>
 
-        <!-- Scripts base -->
+        <!-- Scripts base (Proj4 incluído antes de layers.js) -->
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
@@ -434,7 +459,7 @@
                 }
             });
 
-            // 2. Painel de Consulta Minimizável
+            // 2. Painéis Minimizáveis
             const searchPanel = document.getElementById('pnudSearchPanel');
             const toggleSearchBtn = document.getElementById('toggleSearchPanel');
             const searchToggleIcon = document.getElementById('searchToggleIcon');
@@ -442,6 +467,15 @@
             toggleSearchBtn.addEventListener('click', function() {
                 searchPanel.classList.toggle('minimized');
                 searchToggleIcon.innerHTML = searchPanel.classList.contains('minimized') ? '+' : '−';
+            });
+
+            const layersPanel = document.getElementById('pnudLayersPanel');
+            const toggleLayersBtn = document.getElementById('toggleLayersPanel');
+            const layersToggleIcon = document.getElementById('layersToggleIcon');
+
+            toggleLayersBtn.addEventListener('click', function() {
+                layersPanel.classList.toggle('minimized');
+                layersToggleIcon.innerHTML = layersPanel.classList.contains('minimized') ? '+' : '−';
             });
 
             // 3. Camada de Destaque Visual (Highlight)
@@ -480,7 +514,7 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro robusto das Camadas e Variáveis
+            // 4. Registro robusto das Camadas Operacionais (Sem Estados/Regiões na busca)
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
@@ -505,21 +539,12 @@
                     layer: typeof lyr_Incinerador_6 !== 'undefined' ? lyr_Incinerador_6 : null,
                     rawSource: typeof jsonSource_Incinerador_6 !== 'undefined' ? jsonSource_Incinerador_6 : null,
                     fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE']
-                },
-                'REG': {
-                    label: 'Estados | Regiões',
-                    layer: typeof lyr_GrandesRegies_2 !== 'undefined' ? lyr_GrandesRegies_2 : null,
-                    rawSource: typeof jsonSource_GrandesRegies_2 !== 'undefined' ? jsonSource_GrandesRegies_2 : null,
-                    fields: ['NOME1', 'NOME2', 'SIGLA']
                 }
             };
 
             const fieldPrettyNames = {
                 'nome': 'Município',
                 'NOME': 'Nome / Unidade',
-                'NOME1': 'Região',
-                'NOME2': 'Região',
-                'SIGLA': 'Sigla',
                 'ENDEREÇO': 'Endereço',
                 'UF': 'UF',
                 'TELEFONE': 'Telefone',
@@ -528,8 +553,43 @@
                 'TIPO': 'Tipo'
             };
 
+            // 5. Preenchimento Automático do Painel de Camadas à Direita
+            const layersBody = document.getElementById('pnudLayersBody');
+            function buildCustomLayerSwitcher() {
+                if (!layersBody || typeof layersList === 'undefined') return;
+                layersBody.innerHTML = '';
+
+                const nativeSwitcher = document.querySelector('.ol-layerswitcher');
+                if (nativeSwitcher) nativeSwitcher.style.display = 'none';
+
+                layersList.forEach((lyr) => {
+                    if (!lyr) return;
+                    const title = lyr.get('title');
+                    if (!title || title.includes('Mapa base')) return;
+
+                    const div = document.createElement('label');
+                    div.className = 'pnud-layer-item';
+
+                    const chk = document.createElement('input');
+                    chk.type = 'checkbox';
+                    chk.checked = lyr.getVisible();
+
+                    chk.addEventListener('change', function() {
+                        lyr.setVisible(chk.checked);
+                    });
+
+                    const span = document.createElement('span');
+                    span.innerHTML = title;
+
+                    div.appendChild(chk);
+                    div.appendChild(span);
+                    layersBody.appendChild(div);
+                });
+            }
+
             window.addEventListener('load', function() {
                 setTimeout(function() {
+                    buildCustomLayerSwitcher();
                     updateFieldOptions();
                 }, 600);
             });
@@ -694,7 +754,7 @@
                     const popupContainer = document.getElementById('popup');
                     const popupContent = document.getElementById('popup-content');
                     if (popupContent && popupContainer && typeof overlayPopup !== 'undefined') {
-                        const titleText = item.props['NOME'] || item.props['nome'] || item.props['NOME1'] || item.layerLabel;
+                        const titleText = item.props['NOME'] || item.props['nome'] || item.layerLabel;
                         let html = '<table><tr><th colspan="2">' + titleText + '</th></tr>';
                         html += '<tr><td><strong>Camada:</strong></td><td>' + item.layerLabel + '</td></tr>';
                         Object.keys(fieldPrettyNames).forEach(k => {
@@ -737,11 +797,11 @@
 
                     const title = document.createElement('div');
                     title.className = 'pnud-result-title';
-                    title.textContent = item.props['NOME'] || item.props['nome'] || item.props['NOME1'] || 'Sem nome';
+                    title.textContent = item.props['NOME'] || item.props['nome'] || 'Sem nome';
 
                     const sub = document.createElement('div');
                     sub.className = 'pnud-result-sub';
-                    const uf = item.props['UF'] || item.props['SIGLA'] || '';
+                    const uf = item.props['UF'] || '';
                     const end = item.props['ENDEREÇO'] ? ' • ' + item.props['ENDEREÇO'].substring(0, 45) + (item.props['ENDEREÇO'].length > 45 ? '...' : '') : '';
                     sub.textContent = item.layerLabel + (uf ? ' (' + uf + ')' : '') + end;
 
