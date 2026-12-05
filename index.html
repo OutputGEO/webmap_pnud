@@ -36,7 +36,6 @@
             overflow: hidden;
         }
 
-        /* Banner Superior 100% */
         .banner-container {
             width: 100%;
             background-color: #ffffff;
@@ -54,14 +53,12 @@
             display: block;
         }
 
-        /* Área Principal do Mapa */
         #map {
             width: 100%;
             flex-grow: 1;
             position: relative;
         }
 
-        /* Rodapé 100% */
         footer {
             width: 100%;
             background-color: #f4f8f5;
@@ -77,7 +74,6 @@
         footer a { text-decoration: none; color: var(--pnud-verde-medio); font-weight: 600; }
         footer a:hover { text-decoration: underline; color: var(--pnud-verde-escuro); }
 
-        /* Controles OpenLayers e Ocultar elementos nativos conflitantes */
         .ol-control {
             background-color: rgba(255, 255, 255, 0.85) !important;
             border-radius: 4px !important;
@@ -101,7 +97,7 @@
         .geolocate { top: 4.6em !important; left: 0.6em !important; }
         .measure-control { top: 6.9em !important; left: 0.6em !important; }
         
-        /* Oculta completamente o botão e painel nativo antigo do qgis2web para evitar conflitos */
+        /* Oculta definitivamente o seletor nativo antigo do qgis2web */
         .ol-layerswitcher { display: none !important; }
 
         .ol-geocoder.gcd-gl-container {
@@ -122,7 +118,6 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" logo abaixo da lupa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -141,7 +136,6 @@
             background-color: var(--pnud-verde-escuro); color: #ffffff;
         }
 
-        /* Painéis Arrastáveis (Draggable) */
         .pnud-draggable-panel {
             position: absolute;
             width: 310px;
@@ -229,14 +223,12 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Lista de Camadas no Painel Direito */
         .pnud-layer-item {
             display: flex; align-items: center; margin-bottom: 8px;
             font-size: 12.5px; cursor: pointer; color: var(--pnud-texto); font-weight: 500;
         }
         .pnud-layer-item input { margin-right: 8px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
 
-        /* Popups */
         .ol-popup {
             border-radius: 6px !important;
             border: 1px solid var(--pnud-cinza-borda) !important;
@@ -251,7 +243,6 @@
         .ol-popup td { padding: 4px 2px; vertical-align: top; border-bottom: 1px solid #f2f5f3; color: #333; }
         .ol-popup td strong { color: var(--pnud-verde-escuro); }
 
-        /* Modal "i" */
         .info-modal {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background-color: rgba(18, 42, 28, 0.55); z-index: 2500;
@@ -293,21 +284,17 @@
         </style>
     </head>
     <body>
-        <!-- Banner Superior -->
         <div class="banner-container">
             <a href="https://www.protocolodemontreal.org.br/site/" target="_blank">
                 <img src="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/banner_pq.png" alt="Programa Brasileiro de Eliminação dos HCFCs - Protocolo de Montreal">
             </a>
         </div>
 
-        <!-- Mapa -->
         <div id="map">
-            <!-- Botão "i" posicionado abaixo da lupa -->
             <div class="pnud-info-control">
                 <button class="pnud-tool-btn" id="openInfoModal" title="Informações sobre o Programa">i</button>
             </div>
 
-            <!-- Painel de Consulta Arrastável -->
             <div class="pnud-draggable-panel" id="pnudSearchPanel" style="top: 10px; left: 55px;">
                 <div class="pnud-panel-header" id="searchHeader">
                     <span><i class="fas fa-search"></i> Consulta de Feições e Variáveis</span>
@@ -349,7 +336,6 @@
                 </div>
             </div>
 
-            <!-- Painel de Camadas Arrastável (à Direita) -->
             <div class="pnud-draggable-panel" id="pnudLayersPanel" style="top: 10px; right: 10px;">
                 <div class="pnud-panel-header" id="layersHeader">
                     <span><i class="fas fa-layer-group"></i> Camadas do Mapa</span>
@@ -369,7 +355,6 @@
             </div>
         </div>
 
-        <!-- Modal "i" -->
         <div class="info-modal" id="infoModal">
             <div class="info-modal-content">
                 <span class="info-modal-close" id="closeInfoModal">×</span>
@@ -388,7 +373,6 @@
             </div>
         </div>
 
-        <!-- Rodapé -->
         <footer>
             E-mail: <a href="mailto:contato@protocolodemontreal.org.br">contato@protocolodemontreal.org.br</a>  | 
             Tel: +55 (61) 3038 9007  | 
@@ -397,7 +381,6 @@
             © Todos os direitos reservados.
         </footer>
 
-        <!-- Scripts base -->
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
@@ -406,7 +389,6 @@
         <script src="resources/ol-geocoder.js"></script>
         <script src="resources/proj4.js"></script>
 
-        <!-- Arquivos JS originais do repositório -->
         <script src="layers/GrandesRegies_2.js"></script>
         <script src="layers/UnidadesdescentralizadasdereciclagemUDR_3.js"></script>
         <script src="layers/CentraisderegeneraoearmazenamentoCRA_4.js"></script>
@@ -425,7 +407,6 @@
 
         <script>
         (function() {
-            // 1. Modal "i"
             const modal = document.getElementById('infoModal');
             const openBtn = document.getElementById('openInfoModal');
             const closeBtn = document.getElementById('closeInfoModal');
@@ -445,7 +426,6 @@
                 }
             });
 
-            // 2. Funcionalidade de Arrastar Painéis e Minimizar
             function makeDraggable(panelId, headerId, toggleBtnId) {
                 const panel = document.getElementById(panelId);
                 const header = document.getElementById(headerId);
@@ -496,7 +476,6 @@
             makeDraggable('pnudSearchPanel', 'searchHeader', 'searchToggleBtn');
             makeDraggable('pnudLayersPanel', 'layersHeader', 'layersToggleBtn');
 
-            // 3. Camada de Destaque Visual (Highlight)
             const highlightSource = new ol.source.Vector();
             const highlightLayer = new ol.layer.Vector({
                 source: highlightSource,
@@ -532,7 +511,7 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro robusto usando as variáveis reais dos arquivos JS originais das camadas
+            // Mapeamento correto utilizando as variáveis dos arquivos JS originais
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
@@ -571,15 +550,10 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Automático do Painel de Camadas à Direita
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
                 layersBody.innerHTML = '';
-
-                // Garante que o painel nativo do qgis2web permaneça oculto
-                const nativeSwitcher = document.querySelector('.ol-layerswitcher');
-                if (nativeSwitcher) nativeSwitcher.style.display = 'none';
 
                 layersList.forEach((lyr) => {
                     if (!lyr) return;
@@ -735,7 +709,7 @@
                         }
 
                         if (isMatch) {
-                            matches.push({ layerKey: key, layerLabel: info.label, layer: info.layer, feature: feat, props: props });
+                            matches.push({ layerKey: key, layerLabel: info.label, layer: item.layer, feature: feat, props: props });
                         }
                     });
                 });
@@ -850,5 +824,3 @@
             });
         })();
         </script>
-    </body>
-</html>
