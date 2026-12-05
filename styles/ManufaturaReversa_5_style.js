@@ -9,13 +9,12 @@ var style_ManufaturaReversa_5 = function(feature, resolution){
     }
     var style = [ new ol.style.Style({
         image: new ol.style.Icon({
-                  imgSize: [150, 150],
-                  scale: 0.22,
-                  anchor: [0.5, 0.5],
-                  anchorXUnits: "fraction",
-                  anchorYUnits: "fraction",
-                  src: "https://raw.githubusercontent.com/OutputGEO/webmap_pnud/refs/heads/main/styles/legend/MR_.png"
-            }),
+            anchor: [0.5, 0.5],
+            anchorXUnits: "fraction",
+            anchorYUnits: "fraction",
+            scale: 0.25,
+            src: "https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/MR_.png"
+        }),
         text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth)
     })];
     return style;
