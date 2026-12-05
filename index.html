@@ -118,7 +118,7 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" logo abaixo da lupa */
+        /* Botão "i" posicionado abaixo da lupa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -562,7 +562,7 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Automático do Painel de Camadas à Direita com suporte a fontes clusterizadas
+            // 5. Preenchimento Automático do Painel de Camadas à Direita
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
@@ -621,7 +621,7 @@
                 return src.getFeatures();
             }
 
-            // Atualiza o 2º seletor (Variáveis/Campos) de forma robusta e reativa
+            // Atualiza o 2º seletor (Variáveis/Campos)
             function updateFieldOptions() {
                 const selectedLayer = layerSelect.value;
                 fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
