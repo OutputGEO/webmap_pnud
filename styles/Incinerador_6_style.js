@@ -2,17 +2,8 @@ var size = 0;
 var placement = 'point';
 
 var style_Incinerador_6 = function(feature, resolution){
-    var context = {
-        feature: feature,
-        variables: {}
-    };
-    var value = ""
+    var context = { feature: feature, variables: {} };
     var labelText = "";
-    size = 0;
-    var textAlign = "center";
-    var offsetX = 8;
-    var offsetY = 3;
-    var placement = 'point';
     if (feature.get("NOME") !== null) {
         labelText = String(feature.get("NOME"));
     }
@@ -23,12 +14,9 @@ var style_Incinerador_6 = function(feature, resolution){
                   anchor: [0.5, 0.5],
                   anchorXUnits: "fraction",
                   anchorYUnits: "fraction",
-                  src: "layers/logo_incinerador_.png"
+                  src: "styles/legend/logo_incinerador_.png"
             }),
-        text: createTextStyle(feature, resolution, labelText, labelFont,
-                              labelFill, placement, bufferColor,
-                              bufferWidth)
+        text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth)
     })];
-
     return style;
 };
