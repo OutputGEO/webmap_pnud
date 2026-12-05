@@ -137,22 +137,20 @@
             background-color: var(--pnud-verde-escuro); color: #ffffff;
         }
 
-        /* Painel de Consulta de Feições (ao lado da barra de ferramentas) */
-        .pnud-search-panel {
+        /* Painéis Arrastáveis (Draggable) */
+        .pnud-draggable-panel {
             position: absolute;
-            top: 0.6em;
-            left: 3.5em;
-            width: 320px;
-            max-width: calc(100vw - 5em);
-            background: rgba(255, 255, 255, 0.97);
+            width: 310px;
+            max-width: calc(100vw - 2em);
+            background: rgba(255, 255, 255, 0.98);
             border: 1px solid var(--pnud-cinza-borda);
             border-top: 3px solid var(--pnud-verde-medio);
             border-radius: 6px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
             z-index: 1000;
             font-size: 12.5px;
         }
-        .pnud-search-header {
+        .pnud-panel-header {
             background-color: var(--pnud-verde-suave);
             color: var(--pnud-verde-escuro);
             padding: 7px 11px;
@@ -163,16 +161,24 @@
             align-items: center;
             border-bottom: 1px solid var(--pnud-cinza-borda);
             border-radius: 4px 4px 0 0;
-            cursor: pointer;
+            cursor: move; /* Indica que o painel pode ser arrastado por aqui */
             user-select: none;
         }
-        .pnud-search-header span i { margin-right: 6px; color: var(--pnud-verde-medio); }
+        .pnud-panel-header span i { margin-right: 6px; color: var(--pnud-verde-medio); }
+        .pnud-header-actions { display: flex; gap: 4px; align-items: center; }
+        .pnud-drag-handle {
+            background: none; border: none; color: var(--pnud-verde-escuro);
+            font-size: 13px; cursor: move; padding: 0 3px; opacity: 0.7;
+        }
+        .pnud-drag-handle:hover { opacity: 1; }
         .pnud-toggle-icon {
             background: none; border: none; color: var(--pnud-verde-escuro);
             font-weight: bold; font-size: 14px; cursor: pointer; padding: 0 4px;
         }
-        .pnud-search-body { padding: 10px 11px; display: block; }
-        .pnud-search-panel.minimized .pnud-search-body { display: none; }
+
+        .pnud-panel-body { padding: 10px 11px; display: block; }
+        .pnud-draggable-panel.minimized .pnud-panel-body { display: none; }
+
         .pnud-form-group { margin-bottom: 8px; }
         .pnud-form-group label {
             display: block; font-weight: 600; color: var(--pnud-verde-escuro);
@@ -219,42 +225,12 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Controle de Camadas à Direita (Completamente Estilizado e Profissional) */
-        .pnud-layers-panel {
-            position: absolute;
-            top: 0.6em;
-            right: 0.6em;
-            width: 300px;
-            max-width: calc(100vw - 1.5em);
-            background: rgba(255, 255, 255, 0.98);
-            border: 1px solid var(--pnud-cinza-borda);
-            border-top: 3px solid var(--pnud-verde-medio);
-            border-radius: 6px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-            z-index: 1000;
-            font-size: 12.5px;
-        }
-        .pnud-layers-header {
-            background-color: var(--pnud-verde-suave);
-            color: var(--pnud-verde-escuro);
-            padding: 8px 12px;
-            font-weight: bold;
-            font-size: 13px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--pnud-cinza-borda);
-            border-radius: 4px 4px 0 0;
-            cursor: pointer;
-            user-select: none;
-        }
-        .pnud-layers-header span i { margin-right: 6px; color: var(--pnud-verde-medio); }
-        .pnud-layers-body { padding: 10px 14px; max-height: 70vh; overflow-y: auto; }
+        /* Lista de Camadas */
         .pnud-layer-item {
-            display: flex; align-items: center; margin-bottom: 10px;
+            display: flex; align-items: center; margin-bottom: 8px;
             font-size: 12.5px; cursor: pointer; color: var(--pnud-texto); font-weight: 500;
         }
-        .pnud-layer-item input { margin-right: 10px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
+        .pnud-layer-item input { margin-right: 8px; width: 16px; height: 16px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
 
         /* Popups */
         .ol-popup {
@@ -327,13 +303,16 @@
                 <button class="pnud-tool-btn" id="openInfoModal" title="Informações sobre o Programa">i</button>
             </div>
 
-            <!-- Painel de Consulta por Feições e Variáveis (Sem a camada de Estados/UFs) -->
-            <div class="pnud-search-panel" id="pnudSearchPanel">
-                <div class="pnud-search-header" id="toggleSearchPanel" title="Minimizar ou expandir consulta">
+            <!-- Painel de Consulta Arrastável (ao lado da barra de ferramentas) -->
+            <div class="pnud-draggable-panel" id="pnudSearchPanel" style="top: 10px; left: 55px;">
+                <div class="pnud-panel-header" id="searchHeader">
                     <span><i class="fas fa-search"></i> Consulta de Feições e Variáveis</span>
-                    <button class="pnud-toggle-icon" id="searchToggleIcon" type="button">−</button>
+                    <div class="pnud-header-actions">
+                        <button class="pnud-drag-handle" title="Arraste para mover o painel"><i class="fas fa-arrows-alt"></i></button>
+                        <button class="pnud-toggle-icon" id="searchToggleBtn" type="button">−</button>
+                    </div>
                 </div>
-                <div class="pnud-search-body">
+                <div class="pnud-panel-body">
                     <div class="pnud-form-group">
                         <label for="layerSelect">1. Selecione a Camada:</label>
                         <select id="layerSelect" class="pnud-select">
@@ -366,13 +345,16 @@
                 </div>
             </div>
 
-            <!-- Painel de Camadas Personalizado à Direita -->
-            <div class="pnud-layers-panel" id="pnudLayersPanel">
-                <div class="pnud-layers-header" id="toggleLayersPanel">
+            <!-- Painel de Camadas Arrastável (à Direita) -->
+            <div class="pnud-draggable-panel" id="pnudLayersPanel" style="top: 10px; right: 10px;">
+                <div class="pnud-panel-header" id="layersHeader">
                     <span><i class="fas fa-layer-group"></i> Camadas do Mapa</span>
-                    <button class="pnud-toggle-icon" id="layersToggleIcon" type="button">−</button>
+                    <div class="pnud-header-actions">
+                        <button class="pnud-drag-handle" title="Arraste para mover o painel"><i class="fas fa-arrows-alt"></i></button>
+                        <button class="pnud-toggle-icon" id="layersToggleBtn" type="button">−</button>
+                    </div>
                 </div>
-                <div class="pnud-layers-body" id="pnudLayersBody">
+                <div class="pnud-panel-body" id="pnudLayersBody">
                     <!-- Preenchido dinamicamente via JS -->
                 </div>
             </div>
@@ -411,7 +393,7 @@
             © Todos os direitos reservados.
         </footer>
 
-        <!-- Scripts base (Proj4 incluído antes de layers.js) -->
+        <!-- Scripts base -->
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
@@ -459,24 +441,56 @@
                 }
             });
 
-            // 2. Painéis Minimizáveis
-            const searchPanel = document.getElementById('pnudSearchPanel');
-            const toggleSearchBtn = document.getElementById('toggleSearchPanel');
-            const searchToggleIcon = document.getElementById('searchToggleIcon');
+            // 2. Funcionalidade de Arrastar Painéis (Draggable) e Minimizar
+            function makeDraggable(panelId, headerId, toggleBtnId) {
+                const panel = document.getElementById(panelId);
+                const header = document.getElementById(headerId);
+                const toggleBtn = document.getElementById(toggleBtnId);
 
-            toggleSearchBtn.addEventListener('click', function() {
-                searchPanel.classList.toggle('minimized');
-                searchToggleIcon.innerHTML = searchPanel.classList.contains('minimized') ? '+' : '−';
-            });
+                let isDragging = false;
+                let startX, startY, initialLeft, initialTop;
 
-            const layersPanel = document.getElementById('pnudLayersPanel');
-            const toggleLayersBtn = document.getElementById('toggleLayersPanel');
-            const layersToggleIcon = document.getElementById('layersToggleIcon');
+                header.addEventListener('mousedown', function(e) {
+                    if (e.target.closest('button')) return; // Evita conflito com o botão de minimizar
+                    isDragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    
+                    const rect = panel.getBoundingClientRect();
+                    panel.style.right = 'auto'; // Remove restrição de alinhamento à direita se houver
+                    panel.style.left = rect.left + 'px';
+                    panel.style.top = rect.top + 'px';
 
-            toggleLayersBtn.addEventListener('click', function() {
-                layersPanel.classList.toggle('minimized');
-                layersToggleIcon.innerHTML = layersPanel.classList.contains('minimized') ? '+' : '−';
-            });
+                    initialLeft = rect.left;
+                    initialTop = rect.top;
+                    
+                    document.addEventListener('mousemove', onMouseMove);
+                    document.addEventListener('mouseup', onMouseUp);
+                    e.preventDefault();
+                });
+
+                function onMouseMove(e) {
+                    if (!isDragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    panel.style.left = (initialLeft + dx) + 'px';
+                    panel.style.top = (initialTop + dy) + 'px';
+                }
+
+                function onMouseUp() {
+                    isDragging = false;
+                    document.removeEventListener('mousemove', onMouseMove);
+                    document.removeEventListener('mouseup', onMouseUp);
+                }
+
+                toggleBtn.addEventListener('click', function() {
+                    panel.classList.toggle('minimized');
+                    toggleBtn.innerHTML = panel.classList.contains('minimized') ? '+' : '−';
+                });
+            }
+
+            makeDraggable('pnudSearchPanel', 'searchHeader', 'searchToggleBtn');
+            makeDraggable('pnudLayersPanel', 'layersHeader', 'layersToggleBtn');
 
             // 3. Camada de Destaque Visual (Highlight)
             const highlightSource = new ol.source.Vector();
@@ -514,7 +528,7 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro robusto das Camadas Operacionais (Sem Estados/Regiões na busca)
+            // 4. Registro de Camadas e Variáveis (Excluindo Estados da busca)
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
@@ -559,6 +573,7 @@
                 if (!layersBody || typeof layersList === 'undefined') return;
                 layersBody.innerHTML = '';
 
+                // Ocultar o layer-switcher nativo do qgis2web para evitar conflitos
                 const nativeSwitcher = document.querySelector('.ol-layerswitcher');
                 if (nativeSwitcher) nativeSwitcher.style.display = 'none';
 
@@ -612,7 +627,6 @@
                 return src.getFeatures();
             }
 
-            // Atualiza o 2º seletor (Variáveis/Campos)
             function updateFieldOptions() {
                 const selectedLayer = layerSelect.value;
                 fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
@@ -642,7 +656,6 @@
                 updateValueOptions();
             }
 
-            // Atualiza o 3º seletor (Valores únicos)
             function updateValueOptions() {
                 const selectedLayer = layerSelect.value;
                 const selectedField = fieldSelect.value;
