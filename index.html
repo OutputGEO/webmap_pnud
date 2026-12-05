@@ -8,7 +8,6 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link href="resources/ol-geocoder.min.css" rel="stylesheet">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
@@ -119,7 +118,7 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" posicionado abaixo da lupa */
+        /* Botão "i" logo abaixo da lupa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -220,7 +219,7 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Controle de Camadas à Direita */
+        /* Painel de Controle de Camadas à Direita (Limpo e Nativo) */
         .pnud-layers-panel {
             position: absolute;
             top: 0.6em;
@@ -291,7 +290,6 @@
         .info-modal h3 { color: var(--pnud-verde-escuro); margin-top: 0; margin-bottom: 10px; font-size: 17.5px; border-bottom: 1px solid var(--pnud-cinza-borda); padding-bottom: 8px; }
         .info-modal p { font-size: 13.5px; color: #38473f; line-height: 1.55; margin: 8px 0; }
         
-        /* Estilização solicitada para os blocos do modal "i" */
         .program-info-box {
             background-color: var(--pnud-verde-suave);
             padding: 10px 14px;
@@ -386,7 +384,7 @@
             </div>
         </div>
 
-        <!-- Modal "i" ajustado conforme orientações visuais -->
+        <!-- Modal "i" -->
         <div class="info-modal" id="infoModal">
             <div class="info-modal-content">
                 <span class="info-modal-close" id="closeInfoModal">×</span>
@@ -400,8 +398,7 @@
                 </div>
 
                 <div class="credits-plain">
-                    <strong>Elaboração:</strong> <a href="https://outputgeo.com" target="_blank">OutputGEO Consultoria em Geoprocessamento</a><br>
-                    <strong>Site:</strong> <a href="https://outputgeo.com" target="_blank">https://outputgeo.com</a>
+                    <strong>Elaboração:</strong> <a href="https://outputgeo.com" target="_blank">OutputGEO Consultoria em Geoprocessamento</a>
                 </div>
             </div>
         </div>
