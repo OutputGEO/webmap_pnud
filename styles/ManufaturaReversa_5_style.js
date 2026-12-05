@@ -1,11 +1,34 @@
-var style_ManufaturaReversa_5 = function(feature, resolution) {
-    return [new ol.style.Style({
+var size = 0;
+var placement = 'point';
+
+var style_ManufaturaReversa_5 = function(feature, resolution){
+    var context = {
+        feature: feature,
+        variables: {}
+    };
+    var value = ""
+    var labelText = "";
+    size = 0;
+    var textAlign = "center";
+    var offsetX = 8;
+    var offsetY = 3;
+    var placement = 'point';
+    if (feature.get("NOME") !== null) {
+        labelText = String(feature.get("NOME"));
+    }
+    var style = [ new ol.style.Style({
         image: new ol.style.Icon({
-            anchor: [0.5, 0.5],
-            anchorXUnits: "fraction",
-            anchorYUnits: "fraction",
-            scale: 0.32,
-            src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAARSklEQVR4Xu1dC2xVRRr+ebsYHj5oAZFClvAwBCQoAgIFZNlEYY2GCMb6iPgmvtZHXN2Q0MoCBZdXYgJoECWy5RnULJrubsmKPBRpIzFW0pSAsgGlCAZbkcLsfOfe3tzzz5zbOfeec89tO1/ypc295/xzzsx3z5n5559/iFonukmOliySLJb8h+Q/Jf8rWSl5VPK05IU48T8+w3c4BseWSZZI3i95k2R3sshJ/E5ymuTfJP8jeUJShMT/SVZILpb8g2RXssg6OkiOk/wrxRq8gdSGyhbx9KiQnC85gWLXZhESRkn+nWK/Qt4QucKTkislbyaLQFAg+RfJr0mtbCO2a9dOFBQUiFtuuUVMmzZN3HXXXeKhhx4STz/9tHj11Vcd4n98hu9wzNixY8WAAQNE+/btFXs+WE2xp9RAsvAN/Np3SF4mtWI9OmgQIHHfffeJBQsWiLKyMlFZWSl++eUXkS7q6+tFVVWV2Lx5syguLhZFrUVi6NChSrnNEPeAexlLFs0ClYQeuFHD9+/f3/nlbtiwQXz33Xe8/UIDytq4caN4+OGHnScFv64U3CU5kSwUoFL+RWqFKRw8eLBYuHCh+Pbbb3m7RIba2lqxaNEiMWzYMOV6PVghWUgW1EdyIzXzi7/mmmvEvHnzxP79+3nd5xw+//xz8cwzz4hevXop96HhZsl+1AbRUfLPkudIrZQEb7jhBvH++++LCxcu8HrOefz2229i06ZN4sYbb1Tui/FnyZckO1EbAcbLVaRWRIKjR48WO3bsEJcvX+b12uKAe9i5c6czsuD3yYiRzlRqxYCT5HXJS6TevMMxY8aIXbt28TpsNSgvLxe33nqrct9JxKtwGbXCp0Ffyd2k3rDDq6++Wqxdu1ZcunSJ11mrA54I69evF3l5eUo9JHGvZH9qJZgueYrUm3ScNBhK/fjjj7yeWj3q6urE448/nsrZVCc506nBFop2FJtN0z7y0cH79NNPeb20OWBkM2LECKV+4sQrYYlke2ph6Cy5gdQbcvjII4+I8+fP87pos2hoaBBPPPGEUk9JxNQ06rRFAFOk8HjxmxDdunUT7733Hr9/izjgcu7Ro4dSb3GWS/ZwajiH0UvyAKkX74yHjxw5wu/ZgqGmpsYZDfH6i/OQZL5T0zkIeLQwA8YvWtx9993i119/5fdq4QE4vmbPnq3UY5w1koOcGs8h4JevbfxHH31UNDY28nu0aAYYEsOlzOszToigt1PzOQC887WP/fnz5/P7svCJkpISpV7jxOsg8j4BeqZKhw/j+5UrV/J7sUgTcJJ16NCBCwDEDGpkowOM87VDPdv4wWPdunXOD4vXNcWGiJHEIsLJwy/GPvZDRIrXAZxFWQXcu4qHDx0+i3Dh0TGExzBrbmNM7Ci+fQz1bG8/fGAyac6cOVwAIOYOQp9AwrtmN7HC4eSx4/zsAX4CD2cRZhFDnUrGfL6rULh3rYcv+0Ac4lVXXcUFACKeIBQgkkd571vffnTYsmULb3wQ/QEslQsUiOFTwrgwq2cRLRAsy9tF8hsK2D+AAE5XIZjPt1O60QNTySNHjuQCAF9JtF6GQOi2K3oXDgkbzJE7QCi6JrLoPyT0KkcyTSOU6iXVb1g0GEjOAYD5I3IByWzAAgAEEACQAeMBSAIgB8D+gCgLgD8cACyIAcABCAgC2KAUACWAAIICIAAAkACAP8D//0D9w8A9z0fRz1/vQAAAABJRU5ErkJggg=="
-        })
+                  imgSize: [150, 150],
+                  scale: 0.18,
+                  anchor: [0.5, 0.5],
+                  anchorXUnits: "fraction",
+                  anchorYUnits: "fraction",
+                  src: "layers/MR_.png"
+            }),
+        text: createTextStyle(feature, resolution, labelText, labelFont,
+                              labelFill, placement, bufferColor,
+                              bufferWidth)
     })];
+
+    return style;
 };
