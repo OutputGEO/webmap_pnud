@@ -14,7 +14,7 @@ var style_Incinerador_6 = function(feature, resolution){
                   anchor: [0.5, 0.5],
                   anchorXUnits: "fraction",
                   anchorYUnits: "fraction",
-                  src: "styles/legend/logo_incinerador_.png"
+                  src: "https://raw.githubusercontent.com/OutputGEO/webmap_pnud/refs/heads/main/styles/legend/logo_incinerador_.png"
             }),
         text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth)
     })];
