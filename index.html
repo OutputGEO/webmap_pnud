@@ -144,7 +144,7 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" abaixo da lupa */
+        /* Botão "i" posicionado exatamente abaixo da lupa de pesquisa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -315,11 +315,12 @@
             margin-bottom: 4px;
         }
 
-        /* Painel de Camadas à Direita (qgis2web usa classe .layer-switcher) */
+        /* Correção para forçar a exibição correta do LayerSwitcher nativo à direita */
         .layer-switcher {
             top: 0.6em !important;
             right: 0.6em !important;
             left: auto !important;
+            z-index: 1000;
         }
         .layer-switcher .panel {
             border: 1px solid var(--pnud-cinza-borda) !important;
@@ -483,7 +484,7 @@
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/ol-geocoder.js"></script>
 
-        <!-- Nomes exatos dos arquivos existentes nas pastas layers/ e styles/ do seu repositório -->
+        <!-- Arquivos JS originais do repositório -->
         <script src="layers/GrandesRegies_2.js"></script>
         <script src="layers/UnidadesdescentralizadasdereciclagemUDR_3.js"></script>
         <script src="layers/CentraisderegeneraoearmazenamentoCRA_4.js"></script>
@@ -568,19 +569,19 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro das Camadas e Campos
+            // 4. Registro das Camadas e Mapeamento de Chaves Reais (conforme o repositório do usuário)
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
                     layer: typeof lyr_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? lyr_UnidadesdescentralizadasdereciclagemUDR_3 : null,
                     rawSource: typeof jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 : null,
-                    fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL']
+                    fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'TIPO']
                 },
                 'CRA': {
                     label: 'Centrais de Regeneração e Armazenamento',
                     layer: typeof lyr_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? lyr_CentraisderegeneraoearmazenamentoCRA_4 : null,
                     rawSource: typeof jsonSource_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? jsonSource_CentraisderegeneraoearmazenamentoCRA_4 : null,
-                    fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE']
+                    fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE', 'TIPO']
                 },
                 'MR': {
                     label: 'Manufatura Reversa',
@@ -598,7 +599,7 @@
                     label: 'Estados | Regiões',
                     layer: typeof lyr_GrandesRegies_2 !== 'undefined' ? lyr_GrandesRegies_2 : null,
                     rawSource: typeof jsonSource_GrandesRegies_2 !== 'undefined' ? jsonSource_GrandesRegies_2 : null,
-                    fields: ['NOME1', 'SIGLA']
+                    fields: ['NOME1', 'NOME2', 'SIGLA']
                 }
             };
 
@@ -606,12 +607,14 @@
                 'nome': 'Município',
                 'NOME': 'Nome / Unidade',
                 'NOME1': 'Região',
-                'SIGLA': 'Sigla da Região',
+                'NOME2': 'Região',
+                'SIGLA': 'Sigla',
                 'ENDEREÇO': 'Endereço',
                 'UF': 'UF',
                 'TELEFONE': 'Telefone',
                 'E-MAIL': 'E-mail',
-                'SITE': 'Site'
+                'SITE': 'Site',
+                'TIPO': 'Tipo'
             };
 
             const layerSelect = document.getElementById('layerSelect');
@@ -624,11 +627,16 @@
             function getFeaturesFromRegistry(key) {
                 const info = layerRegistry[key];
                 if (!info) return [];
-                const src = info.rawSource || (info.layer ? info.layer.getSource() : null);
-                return src ? src.getFeatures() : [];
+                const src = info.rawSource || (info.layer && typeof info.layer.getSource === 'function' ? info.layer.getSource() : null);
+                if (!src) return [];
+                // Se for fonte clusterizada, pega as feições internas
+                if (typeof src.getSource === 'function' && src.getSource()) {
+                    return src.getSource().getFeatures();
+                }
+                return src.getFeatures();
             }
 
-            // Atualiza o 2º seletor (Variáveis existentes na camada)
+            // Atualiza as opções do 2º seletor (Variáveis/Campos existentes com dados)
             function updateFieldOptions() {
                 const selectedLayer = layerSelect.value;
                 fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
@@ -658,7 +666,7 @@
                 updateValueOptions();
             }
 
-            // Atualiza o 3º seletor com os valores únicos existentes para a camada + variável
+            // Atualiza o 3º seletor com os valores únicos existentes
             function updateValueOptions() {
                 const selectedLayer = layerSelect.value;
                 const selectedField = fieldSelect.value;
@@ -746,14 +754,14 @@
                 document.querySelectorAll('.pnud-result-item').forEach(el => el.classList.remove('selected'));
                 if (cardElement) cardElement.classList.add('selected');
 
-                if (item.layer && !item.layer.getVisible()) {
+                if (item.layer && typeof item.layer.setVisible === 'function') {
                     item.layer.setVisible(true);
                 }
 
                 const geom = item.feature.getGeometry();
                 if (!geom || typeof map === 'undefined') return;
 
-                // Destaca a geometria no mapa
+                // Destaca no mapa com polígono/ponto amarelo
                 highlightSource.clear();
                 const cloneFeat = item.feature.clone();
                 highlightSource.addFeature(cloneFeat);
@@ -762,12 +770,12 @@
                 const center = ol.extent.getCenter(extent);
 
                 if (geom.getType() === 'Point' || geom.getType() === 'MultiPoint') {
-                    map.getView().animate({ center: center, zoom: 13, duration: 650 });
+                    map.getView().animate({ center: center, zoom: 14, duration: 650 });
                 } else {
                     map.getView().fit(extent, { padding: [70, 70, 70, 70], duration: 650, maxZoom: 6 });
                 }
 
-                // Abre o balão (popup) com todos os atributos
+                // Abre o balão flutuante (popup) com os dados completos
                 setTimeout(function() {
                     const popupContainer = document.getElementById('popup');
                     const popupContent = document.getElementById('popup-content');
@@ -798,7 +806,7 @@
                 resultsBox.innerHTML = '';
                 const countDiv = document.createElement('div');
                 countDiv.className = 'pnud-result-count';
-                countDiv.textContent = matches.length === 1 ? '1 feição encontrada (clique para aproximar)' : matches.length + ' feições encontradas (clique para aproximar)';
+                countDiv.textContent = matches.length === 1 ? '1 feição encontrada' : matches.length + ' feições encontradas';
                 resultsBox.appendChild(countDiv);
 
                 if (matches.length === 0) {
@@ -833,7 +841,6 @@
                     resultsBox.appendChild(div);
                 });
 
-                // Se houver apenas 1 resultado exato selecionado, centraliza e destaca automaticamente
                 if (matches.length === 1) {
                     const firstCard = resultsBox.querySelector('.pnud-result-item');
                     focusAndHighlightFeature(matches[0], firstCard);
@@ -847,9 +854,11 @@
                 if (popupContainer) popupContainer.style.display = 'none';
                 layerSelect.value = 'ALL';
                 updateFieldOptions();
+                valueSelect.value = 'ALL';
                 resultsBox.innerHTML = '<div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>';
             });
 
+            // Inicializa as opções na carga da página
             updateFieldOptions();
         })();
         </script>
