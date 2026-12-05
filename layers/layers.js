@@ -143,8 +143,8 @@ lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO
 lyr_GrandesRegies_2.set('fieldImages', {'ID': 'Hidden', 'NOME1': 'TextEdit', 'NOME2': 'Hidden', 'SIGLA': 'TextEdit'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'TIPO': 'TextEdit'});
 lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit', 'TIPO': 'TextEdit'});
-lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
-lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
+lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
+lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
 lyr_GrandesRegies_2.set('fieldLabels', {'ID': 'hidden field', 'NOME1': 'header label', 'NOME2': 'hidden field', 'SIGLA': 'inline label'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldLabels', {'id': 'hidden field', 'nome': 'header label', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'TIPO': 'inline label'});
