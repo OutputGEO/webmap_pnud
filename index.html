@@ -419,7 +419,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <script>
+       <script>
         (function() {
             // 1. Modal "i"
             const modal = document.getElementById('infoModal');
@@ -441,7 +441,7 @@
                 }
             });
 
-            // 2. Funcionalidade de Arrastar Painéis (Draggable) e Minimizar
+            // 2. Funcionalidade de Arrastar Painéis e Minimizar
             function makeDraggable(panelId, headerId, toggleBtnId) {
                 const panel = document.getElementById(panelId);
                 const header = document.getElementById(headerId);
@@ -451,13 +451,13 @@
                 let startX, startY, initialLeft, initialTop;
 
                 header.addEventListener('mousedown', function(e) {
-                    if (e.target.closest('button')) return; // Evita conflito com o botão de minimizar
+                    if (e.target.closest('button')) return;
                     isDragging = true;
                     startX = e.clientX;
                     startY = e.clientY;
                     
                     const rect = panel.getBoundingClientRect();
-                    panel.style.right = 'auto'; // Remove restrição de alinhamento à direita se houver
+                    panel.style.right = 'auto';
                     panel.style.left = rect.left + 'px';
                     panel.style.top = rect.top + 'px';
 
@@ -528,18 +528,18 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro de Camadas e Variáveis (Excluindo Estados da busca)
+            // 4. Registro de Camadas e Variáveis
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
-                    layer: typeof lyr_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? lyr_UnidadesdescentralizadasdereciclagemUDR_3 : null,
-                    rawSource: typeof jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 : null,
+                    layer: typeof lyr_UnidadesDescentralizadasReciclagem_3 !== 'undefined' ? lyr_UnidadesDescentralizadasReciclagem_3 : null,
+                    rawSource: typeof jsonSource_UnidadesDescentralizadasReciclagem_3 !== 'undefined' ? jsonSource_UnidadesDescentralizadasReciclagem_3 : null,
                     fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'TIPO']
                 },
                 'CRA': {
                     label: 'Centrais de Regeneração e Armazenamento',
-                    layer: typeof lyr_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? lyr_CentraisderegeneraoearmazenamentoCRA_4 : null,
-                    rawSource: typeof jsonSource_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? jsonSource_CentraisderegeneraoearmazenamentoCRA_4 : null,
+                    layer: typeof lyr_CentraisRegeneracaoArmazenamento_4 !== 'undefined' ? lyr_CentraisRegeneracaoArmazenamento_4 : null,
+                    rawSource: typeof jsonSource_CentraisRegeneracaoArmazenamento_4 !== 'undefined' ? jsonSource_CentraisRegeneracaoArmazenamento_4 : null,
                     fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE', 'TIPO']
                 },
                 'MR': {
@@ -567,13 +567,12 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Automático do Painel de Camadas à Direita
+            // 5. Preenchimento Robusto do Painel de Camadas à Direita
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
                 layersBody.innerHTML = '';
 
-                // Ocultar o layer-switcher nativo do qgis2web para evitar conflitos
                 const nativeSwitcher = document.querySelector('.ol-layerswitcher');
                 if (nativeSwitcher) nativeSwitcher.style.display = 'none';
 
@@ -606,7 +605,7 @@
                 setTimeout(function() {
                     buildCustomLayerSwitcher();
                     updateFieldOptions();
-                }, 600);
+                }, 500);
             });
 
             const layerSelect = document.getElementById('layerSelect');
