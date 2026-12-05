@@ -154,7 +154,7 @@ lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO
 lyr_GrandesRegies_2.set('fieldImages', {'ID': 'Hidden', 'NOME1': 'TextEdit', 'NOME2': 'Hidden', 'SIGLA': 'TextEdit'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'TIPO': 'TextEdit'});
 lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'TIPO': 'TextEdit'});
-lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
+lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
 lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
 lyr_GrandesRegies_2.set('fieldLabels', {'ID': 'hidden field', 'NOME1': 'header label', 'NOME2': 'hidden field', 'SIGLA': 'inline label'});
