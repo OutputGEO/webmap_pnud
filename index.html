@@ -8,6 +8,7 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link href="resources/ol-geocoder.min.css" rel="stylesheet">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
@@ -137,7 +138,7 @@
             background-color: var(--pnud-verde-escuro); color: #ffffff;
         }
 
-        /* Painel de Consulta de Feições (ao lado da barra de ferramentas à esquerda) */
+        /* Painel de Consulta de Feições (ao lado da barra de ferramentas) */
         .pnud-search-panel {
             position: absolute;
             top: 0.6em;
@@ -219,12 +220,12 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Controle de Camadas Personalizado (à Direita) */
+        /* Painel de Controle de Camadas à Direita */
         .pnud-layers-panel {
             position: absolute;
             top: 0.6em;
             right: 0.6em;
-            width: 280px;
+            width: 290px;
             max-width: calc(100vw - 1.5em);
             background: rgba(255, 255, 255, 0.97);
             border: 1px solid var(--pnud-cinza-borda);
@@ -254,6 +255,7 @@
             font-size: 12px; cursor: pointer; color: var(--pnud-texto);
         }
         .pnud-layer-item input { margin-right: 8px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
+        .pnud-layer-item img { width: 16px; height: 16px; margin-right: 6px; vertical-align: middle; }
 
         /* Popups */
         .ol-popup {
@@ -443,7 +445,7 @@
                 }
             });
 
-            // 2. Painéis Minimizáveis (Consulta e Camadas)
+            // 2. Painéis Minimizáveis
             const searchPanel = document.getElementById('pnudSearchPanel');
             const toggleSearchBtn = document.getElementById('toggleSearchPanel');
             const searchToggleIcon = document.getElementById('searchToggleIcon');
@@ -462,7 +464,7 @@
                 layersToggleIcon.innerHTML = layersPanel.classList.contains('minimized') ? '+' : '−';
             });
 
-            // 3. Camada de Destaque Visual (Highlight) para a geometria selecionada
+            // 3. Camada de Destaque Visual (Highlight)
             const highlightSource = new ol.source.Vector();
             const highlightLayer = new ol.layer.Vector({
                 source: highlightSource,
@@ -498,7 +500,7 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro das Camadas e Mapeamento de Chaves Reais
+            // 4. Registro robusto das Camadas e Variáveis
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
@@ -546,18 +548,16 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Montagem Dinâmica do Painel de Camadas à Direita
+            // 5. Preenchimento Automático e Robusto do Painel de Camadas à Direita
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
                 layersBody.innerHTML = '';
 
-                // Ocultar o layer-switcher nativo do qgis2web caso exista
                 const nativeSwitcher = document.querySelector('.ol-layerswitcher');
                 if (nativeSwitcher) nativeSwitcher.style.display = 'none';
 
-                // Percorre as camadas do mapa de baixo para cima (excluindo baselayers se desejar)
-                layersList.forEach((lyr, idx) => {
+                layersList.forEach((lyr) => {
                     if (!lyr) return;
                     const title = lyr.get('title');
                     if (!title || title.includes('Mapa base')) return;
@@ -583,7 +583,10 @@
             }
 
             window.addEventListener('load', function() {
-                setTimeout(buildCustomLayerSwitcher, 400);
+                setTimeout(function() {
+                    buildCustomLayerSwitcher();
+                    updateFieldOptions();
+                }, 500);
             });
 
             const layerSelect = document.getElementById('layerSelect');
@@ -604,7 +607,7 @@
                 return src.getFeatures();
             }
 
-            // Atualiza as opções do 2º seletor (Variáveis/Campos existentes com dados)
+            // Atualiza as variáveis do 2º seletor (com retentativa caso o DOM ou os JS demorem a instanciar)
             function updateFieldOptions() {
                 const selectedLayer = layerSelect.value;
                 fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
@@ -634,7 +637,7 @@
                 updateValueOptions();
             }
 
-            // Atualiza o 3º seletor com os valores únicos existentes
+            // Atualiza os valores do 3º seletor
             function updateValueOptions() {
                 const selectedLayer = layerSelect.value;
                 const selectedField = fieldSelect.value;
@@ -729,7 +732,6 @@
                 const geom = item.feature.getGeometry();
                 if (!geom || typeof map === 'undefined') return;
 
-                // Destaca no mapa com polígono/ponto amarelo
                 highlightSource.clear();
                 const cloneFeat = item.feature.clone();
                 highlightSource.addFeature(cloneFeat);
@@ -743,7 +745,6 @@
                     map.getView().fit(extent, { padding: [70, 70, 70, 70], duration: 650, maxZoom: 6 });
                 }
 
-                // Abre o balão flutuante (popup) com os dados completos
                 setTimeout(function() {
                     const popupContainer = document.getElementById('popup');
                     const popupContent = document.getElementById('popup-content');
@@ -825,9 +826,6 @@
                 valueSelect.value = 'ALL';
                 resultsBox.innerHTML = '<div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>';
             });
-
-            // Força a atualização inicial das variáveis na carga
-            updateFieldOptions();
         })();
         </script>
     </body>
