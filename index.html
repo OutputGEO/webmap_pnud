@@ -12,8 +12,45 @@
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
 
+        <!-- Estilos de Posicionamento das Ferramentas de Busca e Geocodificação -->
         <style>
-        /* Ajustes de identidade visual PNUD e Layout */
+        .ol-geocoder.gcd-gl-container {
+            top: 135px!important;
+            left: .5em!important;
+            width: 2.1em!important;
+            height: 2.1em!important;
+        }
+        .ol-geocoder .gcd-gl-container{
+            width: 2.1em!important;
+            height: 2.1em!important;
+        }
+        .ol-geocoder .gcd-gl-control{
+            width: 2.1em!important;
+        }
+        .ol-geocoder .gcd-gl-expanded {
+            width: 15.625em!important;
+            height: 2.1875em;
+        }
+        .ol-touch .ol-geocoder.gcd-gl-container{
+            top: 180px!important;
+        }
+        .ol-geocoder .gcd-gl-btn {
+            width: 1.375em!important;
+            height: 1.375em!important;
+            top: .225em!important;
+            background-image: none!important;
+        }
+        </style>
+        <style>
+        .search-layer {
+          top: 170px;
+          left: .5em;
+        }
+        .ol-touch .search-layer {
+          top: 230px;
+        }
+        </style>
+        <style>
         html, body {
             background-color: #ffffff;
             margin: 0;
@@ -24,8 +61,77 @@
             flex-direction: column;
             font-family: Calibri, sans-serif;
         }
-
-        /* Banner Superior 100% */
+        .ol-control button {
+            background-color: #f8f8f8 !important;
+            color: #000000 !important;
+            border-radius: 0px !important;
+        }
+        .ol-zoom, .geolocate, .gcd-gl-control .ol-control {
+            background-color: rgba(255,255,255,.8) !important;
+            padding: 3px !important;
+        }
+        .ol-scale-line {
+            background: none !important;
+        }
+        .ol-scale-line-inner {
+            border: 2px solid #f8f8f8 !important;
+            border-top: none !important;
+            background: rgba(255, 255, 255, 0.5) !important;
+            color: black !important;
+        }
+        .geolocate {
+            top: 65px;
+            left: .5em;
+        }
+        .ol-touch .geolocate {
+            top: 80px;
+        }
+        </style>
+        <link href="resources/ol-geocoder.min.css" rel="stylesheet">
+        <style>
+        .tooltip {
+          position: relative;
+          background: rgba(0, 0, 0, 0.5);
+          border-radius: 4px;
+          color: white;
+          padding: 4px 8px;
+          opacity: 0.7;
+          white-space: nowrap;
+        }
+        .tooltip-measure {
+          opacity: 1;
+          font-weight: bold;
+        }
+        .tooltip-static {
+          background-color: #ffcc33;
+          color: black;
+          border: 1px solid white;
+        }
+        .tooltip-measure:before,
+        .tooltip-static:before {
+          border-top: 6px solid rgba(0, 0, 0, 0.5);
+          border-right: 6px solid transparent;
+          border-left: 6px solid transparent;
+          content: "";
+          position: absolute;
+          bottom: -6px;
+          margin-left: -7px;
+          left: 50%;
+        }
+        .tooltip-static:before {
+          border-top-color: #ffcc33;
+        }
+        .measure-control {
+          top: 100px;
+          left: .5em;
+        }
+        .ol-touch .measure-control {
+          top: 130px;
+        }
+        </style>
+        
+        <!-- Layout estrutural: Banner 100%, Mapa Flex e Rodapé 100% -->
+        <style>
         .banner-container {
             width: 100%;
             background-color: #1f5c38;
@@ -38,15 +144,11 @@
             object-fit: contain;
             display: block;
         }
-
-        /* Mapa Ocupando a Área Central */
         #map {
             width: 100%;
             flex-grow: 1;
             position: relative;
         }
-
-        /* Rodapé 100% */
         footer {
             width: 100%;
             background-color: #f4f6f4;
@@ -65,7 +167,7 @@
             text-decoration: underline;
         }
 
-        /* Botão "i" de Informações / Contexto */
+        /* Botão "i" de Contexto e Modal Estilizado PNUD */
         .info-btn-container {
             position: absolute;
             top: 10px;
@@ -92,8 +194,6 @@
             background-color: #1f5c38;
             color: #ffffff;
         }
-
-        /* Modal de Contexto (Popup "i") */
         .info-modal {
             display: none;
             position: fixed;
@@ -145,79 +245,50 @@
             border-top: 1px solid #eee;
             padding-top: 10px;
         }
-
-        /* Ajustes OpenLayers & Controles */
-        .ol-control button {
-            background-color: #f8f8f8 !important;
-            color: #000000 !important;
-            border-radius: 0px !important;
-        }
-        .ol-zoom, .geolocate, .gcd-gl-control .ol-control {
-            background-color: rgba(255,255,255,.8) !important;
-            padding: 3px !important;
-        }
-        .ol-geocoder.gcd-gl-container {
-            top: 135px!important;
-            left: .5em!important;
-            width: 2.1em!important;
-            height: 2.1em!important;
-        }
-        .search-layer {
-          top: 170px;
-          left: .5em;
-        }
-        .geolocate {
-            top: 65px;
-            left: .5em;
-        }
-        .measure-control {
-          top: 100px;
-          left: .5em;
-        }
         </style>
 
-        <link href="resources/ol-geocoder.min.css" rel="stylesheet">
+        <title>Programa Brasileiro de Redução dos HCFCs</title>
     </head>
     <body>
-        <!-- Banner Superior -->
+        <!-- Banner Superior 100% -->
         <div class="banner-container">
             <a href="https://www.protocolodemontreal.org.br/" target="_blank">
-                <img src="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/banner_pq.png" alt="Programa Brasileiro de Eliminação dos HCFCs - Protocolo de Montreal">
+                <img src="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/banner_pq.png" alt="Banner Protocolo de Montreal">
             </a>
         </div>
 
-        <!-- Botão "i" Flutuante -->
+        <!-- Botão "i" Flutuante ao lado das ferramentas -->
         <div class="info-btn-container">
-            <button class="info-btn" id="openInfoModal" title="Sobre o Programa">i</button>
+            <button class="info-btn" id="openInfoModal" title="Sobre o Programa e Contexto">i</button>
         </div>
 
-        <!-- Modal de Informações / Contexto -->
+        <!-- Modal de Informações Contextuais -->
         <div class="info-modal" id="infoModal">
             <div class="info-modal-content">
                 <span class="info-modal-close" id="closeInfoModal">×</span>
-                <h3>Programa Brasileiro de Eliminação dos HCFCs - Protocolo de Montreal</h3>
-                <p><strong>O Brasil e a Proteção da Camada de Ozônio:</strong> Uma parceria bem-sucedida entre governo, setor produtivo e sociedade[cite: 3].</p>
-                <p>Este mapa interativo apresenta a distribuição espacial das iniciativas, centrais e unidades descentralizadas vinculadas aos esforços nacionais de preservação ambiental e cumprimento das metas do Protocolo de Montreal no Brasil.</p>
+                <h3>Programa Brasileiro de Eliminação dos HCFCs - PROTOCOLO DE MONTREAL</h3>
+                <p><strong>O Brasil e a Proteção da Camada de Ozônio:</strong> Uma parceria bem-sucedida entre governo, setor produtivo e sociedade.</p>
+                <p>Este webmap interativo reúne as camadas espaciais oficiais de apoio ao programa, permitindo a consulta detalhada de feições, unidades e variáveis em todo o território nacional.</p>
                 <p>
-                    <strong>Contatos Úteis:</strong><br>
-                    Site oficial: <a href="https://www.protocolodemontreal.org.br/site/" target="_blank">https://www.protocolodemontreal.org.br/site/</a>[cite: 3]<br>
-                    E-mail: <a href="mailto:contato@protocolodemontreal.org.br">contato@protocolodemontreal.org.br</a>[cite: 3]
+                    <strong>Canais Oficiais:</strong><br>
+                    Site: <a href="https://www.protocolodemontreal.org.br/site/" target="_blank">https://www.protocolodemontreal.org.br/site/</a><br>
+                    E-mail: <a href="mailto:contato@protocolodemontreal.org.br">contato@protocolodemontreal.org.br</a>
                 </p>
                 <div class="credits">
-                    <strong>Elaboração:</strong> OutputGEO Consultoria em Geoprocessamento<br>
-                    Site: <a href="https://outputgeo.com" target="_blank">https://outputgeo.com</a> | Dezembro / 2023[cite: 3]
+                    <strong>Nota de Elaboração:</strong> OutputGEO Consultoria em Geoprocessamento<br>
+                    Site: <a href="https://outputgeo.com" target="_blank">https://outputgeo.com</a> | Dezembro / 2023
                 </div>
             </div>
         </div>
 
-        <!-- Container do Mapa -->
+        <!-- Mapa -->
         <div id="map">
             <div id="popup" class="ol-popup">
                 <a href="#" id="popup-closer" class="ol-popup-closer"></a>
                 <div id="popup-content"></div>
             </div>
         </div>
-
+       
         <!-- Rodapé 100% -->
         <footer>
             E-mail: <a href="mailto:contato@protocolodemontreal.org.br">contato@protocolodemontreal.org.br</a>  |  
@@ -226,7 +297,7 @@
             2024 © Todos os direitos reservados.
         </footer>
 
-        <!-- Scripts do Sistema Cartográfico -->
+        <!-- Scripts de Dependências e Camadas do QGIS2Web -->
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
@@ -234,19 +305,22 @@
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/ol-geocoder.js"></script>
         
-        <!-- Camadas vetorizadas compatibilizadas -->
+        <!-- Importação de todas as camadas vetorizadas -->
         <script src="layers/GrandesRegies_2.js"></script>
         <script src="layers/UnidadesdescentralizadasdereciclagemUDR_3.js"></script>
         <script src="layers/CentraisderegeneraoearmazenamentoCRA_4.js"></script>
         
+        <!-- Estilos das Camadas -->
         <script src="styles/GrandesRegies_2_style.js"></script>
         <script src="styles/UnidadesdescentralizadasdereciclagemUDR_3_style.js"></script>
         <script src="styles/CentraisderegeneraoearmazenamentoCRA_4_style.js"></script>
+        
+        <!-- Gerenciador de Camadas e Caixas de Busca (qgis2web) -->
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Script de Controle do Modal "i" e Painéis Expandidos -->
+        <!-- Scripts de Comportamento do Modal e Painéis -->
         <script>
             const modal = document.getElementById('infoModal');
             const btn = document.getElementById('openInfoModal');
@@ -264,14 +338,15 @@
                 }
             }
 
-            // Garante que o painel de camadas/pesquisa inicie expandido (com opção de minimizar pelo usuário)
-            window.addEventListener('DOMContentLoaded', (event) => {
+            // Expande o painel de camadas e caixas de busca por padrão ao carregar
+            window.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
-                    const layerSwitcher = document.querySelector('.ol-layerswitcher');
-                    if (layerSwitcher && layerSwitcher.classList.contains('indexed')) {
-                        // Mantém aberto por padrão conforme solicitado
+                    const switcherButton = document.querySelector('.ol-layerswitcher button');
+                    const layerPanel = document.querySelector('.ol-layerswitcher');
+                    if (layerPanel && !layerPanel.classList.contains('shown')) {
+                        if (switcherButton) switcherButton.click();
                     }
-                }, 500);
+                }, 600);
             });
         </script>
     </body>
