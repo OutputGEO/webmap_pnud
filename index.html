@@ -219,7 +219,7 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Controle de Camadas à Direita (Limpo e Nativo) */
+        /* Painel de Controle de Camadas à Direita */
         .pnud-layers-panel {
             position: absolute;
             top: 0.6em;
@@ -562,7 +562,7 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Automático do Painel de Camadas à Direita
+            // 5. Preenchimento Automático do Painel de Camadas à Direita com suporte a fontes clusterizadas
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
@@ -600,7 +600,7 @@
                 setTimeout(function() {
                     buildCustomLayerSwitcher();
                     updateFieldOptions();
-                }, 500);
+                }, 600);
             });
 
             const layerSelect = document.getElementById('layerSelect');
@@ -621,7 +621,7 @@
                 return src.getFeatures();
             }
 
-            // Atualiza o 2º seletor (Variáveis/Campos)
+            // Atualiza o 2º seletor (Variáveis/Campos) de forma robusta e reativa
             function updateFieldOptions() {
                 const selectedLayer = layerSelect.value;
                 fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
