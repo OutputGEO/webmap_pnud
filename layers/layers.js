@@ -23,7 +23,7 @@ var lyr_GoogleSatellite_1 = new ol.layer.Tile({
     })
 });
 
-// 1. Grandes Regiões
+// 1. Grandes Regiões (mantida visualmente no mapa, mas fora da busca)
 var format_GrandesRegies_2 = new ol.format.GeoJSON();
 var features_GrandesRegies_2 = format_GrandesRegies_2.readFeatures(json_GrandesRegies_2, {
     dataProjection: 'EPSG:4326',
@@ -42,7 +42,7 @@ var lyr_GrandesRegies_2 = new ol.layer.Vector({
     title: 'Grandes Regiões'
 });
 
-// 2. Unidades Descentralizadas de Reciclagem (UDR)
+// 2. Unidades Descentralizadas de Reciclagem (UDR) - Com ícone original SVG do projeto
 var format_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.format.GeoJSON();
 var features_UnidadesdescentralizadasdereciclagemUDR_3 = format_UnidadesdescentralizadasdereciclagemUDR_3.readFeatures(json_UnidadesdescentralizadasdereciclagemUDR_3, {
     dataProjection: 'EPSG:4326',
@@ -65,7 +65,7 @@ var lyr_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.layer.Vector({
     title: 'Unidades Descentralizadas de Reciclagem (UDR)'
 });
 
-// 3. Centrais de Regeneração e Armazenamento (CRA)
+// 3. Centrais de Regeneração e Armazenamento (CRA) - Com ícone original do projeto
 var format_CentraisderegeneraoearmazenamentoCRA_4 = new ol.format.GeoJSON();
 var features_CentraisderegeneraoearmazenamentoCRA_4 = format_CentraisderegeneraoearmazenamentoCRA_4.readFeatures(json_CentraisderegeneraoearmazenamentoCRA_4, {
     dataProjection: 'EPSG:4326',
@@ -144,7 +144,7 @@ var layersList = [
     lyr_Incinerador_6
 ];
 
-// Configuração dos popups e atributos de cada camada
+// Configuração dos popups e atributos
 lyr_GrandesRegies_2.set('fieldAliases', {'ID': 'ID', 'NOME1': 'Região', 'NOME2': 'Região (Maiúsculo)', 'SIGLA': 'Sigla'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'TIPO': 'Tipo'});
 lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'TIPO': 'Tipo'});
@@ -154,7 +154,7 @@ lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO
 lyr_GrandesRegies_2.set('fieldImages', {'ID': 'Hidden', 'NOME1': 'TextEdit', 'NOME2': 'Hidden', 'SIGLA': 'TextEdit'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'TIPO': 'TextEdit'});
 lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'TIPO': 'TextEdit'});
-lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
+lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
 lyr_GrandesRegies_2.set('fieldLabels', {'ID': 'hidden field', 'NOME1': 'header label', 'NOME2': 'hidden field', 'SIGLA': 'inline label'});
