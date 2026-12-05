@@ -101,7 +101,6 @@
         .geolocate { top: 4.6em !important; left: 0.6em !important; }
         .measure-control { top: 6.9em !important; left: 0.6em !important; }
         
-        /* Oculta completamente o painel e botão nativo obsoleto */
         .ol-layerswitcher { display: none !important; }
 
         .ol-geocoder.gcd-gl-container {
@@ -528,7 +527,6 @@
             });
             if (typeof map !== 'undefined') {
                 map.addLayer(highlightLayer);
-                // Remove programaticamente qualquer controle nativo remanescente do qgis2web
                 map.getControls().forEach(function(ctrl) {
                     if (ctrl instanceof ol.control.LayerSwitcher) {
                         map.removeControl(ctrl);
