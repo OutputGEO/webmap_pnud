@@ -422,23 +422,38 @@
 
         <script>
         (function() {
-            // 1. Modal "i"
+            // 1. Modal "i" e Gatilho de Atualização do Tamanho do Mapa ao Fechar
             const modal = document.getElementById('infoModal');
             const openBtn = document.getElementById('openInfoModal');
             const closeBtn = document.getElementById('closeInfoModal');
+
+            function handleModalClose() {
+                modal.style.display = 'none';
+                openBtn.classList.remove('active');
+                if (typeof map !== 'undefined') {
+                    setTimeout(function() {
+                        map.updateSize();
+                    }, 100);
+                }
+            }
 
             openBtn.addEventListener('click', function() {
                 modal.style.display = 'flex';
                 openBtn.classList.add('active');
             });
-            closeBtn.addEventListener('click', function() {
-                modal.style.display = 'none';
-                openBtn.classList.remove('active');
-            });
+            closeBtn.addEventListener('click', handleModalClose);
             window.addEventListener('click', function(e) {
                 if (e.target === modal) {
-                    modal.style.display = 'none';
-                    openBtn.classList.remove('active');
+                    handleModalClose();
+                }
+            });
+
+            // Executa o updateSize inicial ao carregar a página com o modal aberto por padrão
+            window.addEventListener('load', function() {
+                if (typeof map !== 'undefined') {
+                    setTimeout(function() {
+                        map.updateSize();
+                    }, 250);
                 }
             });
 
