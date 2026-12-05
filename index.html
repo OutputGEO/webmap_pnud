@@ -316,12 +316,13 @@
             margin-bottom: 4px;
         }
 
-        /* LayerSwitcher */
-        .layer-switcher {
+        /* Correção e Estilização do Painel de Camadas (LayerSwitcher) à Direita */
+        .ol-layerswitcher {
             top: 0.6em !important;
             right: 0.6em !important;
+            left: auto !important;
         }
-        .layer-switcher .panel {
+        .ol-layerswitcher .panel {
             border: 1px solid var(--pnud-cinza-borda) !important;
             border-top: 3px solid var(--pnud-verde-medio) !important;
             border-radius: 6px !important;
@@ -332,6 +333,11 @@
             background: rgba(255, 255, 255, 0.97) !important;
             max-height: 75vh;
             overflow-y: auto;
+        }
+        .ol-layerswitcher button {
+            background-color: #ffffff !important;
+            border: 1px solid var(--pnud-cinza-borda) !important;
+            border-radius: 3px !important;
         }
 
         /* Popups */
@@ -508,4 +514,217 @@
                 openBtn.classList.add('active');
             });
             closeBtn.addEventListener('click', function() {
-                modal
+                modal.style.display = 'none';
+                openBtn.classList.remove('active');
+            });
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    openBtn.classList.remove('active');
+                }
+            });
+
+            const searchPanel = document.getElementById('pnudSearchPanel');
+            const toggleSearchBtn = document.getElementById('toggleSearchPanel');
+            const searchToggleIcon = document.getElementById('searchToggleIcon');
+
+            toggleSearchBtn.addEventListener('click', function() {
+                searchPanel.classList.toggle('minimized');
+                searchToggleIcon.innerHTML = searchPanel.classList.contains('minimized') ? '+' : '−';
+            });
+
+            // Forçar a abertura do LayerSwitcher (Painel de Camadas) na inicialização
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    const switcher = document.querySelector('.ol-layerswitcher');
+                    if (switcher) {
+                        if (!switcher.classList.contains('shown')) {
+                            const btn = switcher.querySelector('button');
+                            if (btn) btn.click();
+                        }
+                    }
+                }, 500);
+            });
+
+            const layerRegistry = {
+                'UDR': { label: 'Unidades Descentralizadas de Reciclagem (UDR)', layer: typeof lyr_UnidadesDescentralizadasReciclagem_3 !== 'undefined' ? lyr_UnidadesDescentralizadasReciclagem_3 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL'] },
+                'CRA': { label: 'Centrais de Regeneração e Armazenamento', layer: typeof lyr_CentraisRegeneracaoArmazenamento_4 !== 'undefined' ? lyr_CentraisRegeneracaoArmazenamento_4 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE'] },
+                'MR':  { label: 'Manufatura Reversa', layer: typeof lyr_ManufaturaReversa_5 !== 'undefined' ? lyr_ManufaturaReversa_5 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE'] },
+                'INC': { label: 'Incinerador', layer: typeof lyr_Incinerador_6 !== 'undefined' ? lyr_Incinerador_6 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE'] },
+                'REG': { label: 'Estados | Regiões', layer: typeof lyr_EstadosRegioes_2 !== 'undefined' ? lyr_EstadosRegioes_2 : null, fields: ['NOME', 'SIGLA_UF', 'REGIAO', 'CodUF'] }
+            };
+
+            const layerSelect = document.getElementById('layerSelect');
+            const fieldSelect = document.getElementById('fieldSelect');
+            const searchInput = document.getElementById('searchInput');
+            const btnExecute = document.getElementById('btnExecuteSearch');
+            const btnClear = document.getElementById('btnClearSearch');
+            const resultsBox = document.getElementById('searchResults');
+
+            function updateFieldOptions() {
+                const selected = layerSelect.value;
+                fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
+                let fieldsSet = new Set();
+                if (selected === 'ALL') {
+                    Object.values(layerRegistry).forEach(item => item.fields.forEach(f => fieldsSet.add(f)));
+                } else if (layerRegistry[selected]) {
+                    layerRegistry[selected].fields.forEach(f => fieldsSet.add(f));
+                }
+                fieldsSet.forEach(f => {
+                    const opt = document.createElement('option');
+                    opt.value = f;
+                    opt.textContent = f;
+                    fieldSelect.appendChild(opt);
+                });
+            }
+
+            layerSelect.addEventListener('change', function() {
+                updateFieldOptions();
+                runSearch();
+            });
+
+            function normalizeText(str) {
+                return (str || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            }
+
+            function runSearch() {
+                const selectedLayerKey = layerSelect.value;
+                const selectedField = fieldSelect.value;
+                const query = normalizeText(searchInput.value.trim());
+
+                const keysToSearch = selectedLayerKey === 'ALL' ? Object.keys(layerRegistry) : [selectedLayerKey];
+                let matches = [];
+
+                keysToSearch.forEach(key => {
+                    const info = layerRegistry[key];
+                    if (!info || !info.layer) return;
+                    const source = info.layer.getSource();
+                    if (!source) return;
+
+                    source.getFeatures().forEach(feat => {
+                        const props = feat.getProperties();
+                        let isMatch = false;
+
+                        if (!query) {
+                            isMatch = true;
+                        } else if (selectedField !== 'ALL') {
+                            const val = normalizeText(props[selectedField]);
+                            if (val.includes(query)) isMatch = true;
+                        } else {
+                            for (const f of info.fields) {
+                                if (normalizeText(props[f]).includes(query)) {
+                                    isMatch = true;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (isMatch) {
+                            matches.push({ layerKey: key, layerLabel: info.label, layer: info.layer, feature: feat, props: props });
+                        }
+                    });
+                });
+
+                renderResults(matches);
+            }
+
+            function renderResults(matches) {
+                resultsBox.innerHTML = '';
+                const countDiv = document.createElement('div');
+                countDiv.className = 'pnud-result-count';
+                countDiv.textContent = matches.length === 1 ? '1 feição encontrada' : matches.length + ' feições encontradas';
+                resultsBox.appendChild(countDiv);
+
+                if (matches.length === 0) {
+                    const empty = document.createElement('div');
+                    empty.className = 'pnud-result-sub';
+                    empty.textContent = 'Nenhum registro encontrado para o filtro informado.';
+                    resultsBox.appendChild(empty);
+                    return;
+                }
+
+                matches.slice(0, 60).forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'pnud-result-item';
+
+                    const title = document.createElement('div');
+                    title.className = 'pnud-result-title';
+                    title.textContent = item.props['NOME'] || 'Sem nome';
+
+                    const sub = document.createElement('div');
+                    sub.className = 'pnud-result-sub';
+                    const uf = item.props['UF'] || item.props['SIGLA_UF'] || '';
+                    const reg = item.props['REGIAO'] ? ' • Região ' + item.props['REGIAO'] : '';
+                    const end = item.props['ENDEREÇO'] ? ' • ' + item.props['ENDEREÇO'].substring(0, 48) + (item.props['ENDEREÇO'].length > 48 ? '...' : '') : '';
+                    sub.textContent = item.layerLabel + (uf ? ' (' + uf + ')' : '') + reg + end;
+
+                    div.appendChild(title);
+                    div.appendChild(sub);
+
+                    div.addEventListener('click', function() {
+                        if (!item.layer.getVisible()) {
+                            item.layer.setVisible(true);
+                        }
+                        const geom = item.feature.getGeometry();
+                        if (geom && typeof map !== 'undefined') {
+                            const extent = geom.getExtent();
+                            const center = ol.extent.getCenter(extent);
+                            if (geom.getType() === 'Point') {
+                                map.getView().animate({ center: center, zoom: 14, duration: 600 });
+                            } else {
+                                map.getView().fit(extent, { padding: [60, 60, 60, 60], duration: 600, maxZoom: 7 });
+                            }
+                            setTimeout(function() {
+                                const popupContent = document.getElementById('popup-content');
+                                if (popupContent && typeof overlayPopup !== 'undefined') {
+                                    let html = '<table><tr><th colspan="2">' + (item.props['NOME'] || item.layerLabel) + '</th></tr>';
+                                    html += '<tr><td><strong>Camada:</strong></td><td>' + item.layerLabel + '</td></tr>';
+                                    const fieldLabelsMap = {
+                                        'ENDEREÇO': 'Endereço',
+                                        'UF': 'UF',
+                                        'SIGLA_UF': 'UF',
+                                        'REGIAO': 'Região',
+                                        'CodUF': 'Código IBGE',
+                                        'TELEFONE': 'Telefone',
+                                        'E-MAIL': 'E-mail',
+                                        'SITE': 'Site'
+                                    };
+                                    Object.keys(fieldLabelsMap).forEach(k => {
+                                        if (item.props[k]) {
+                                            let val = item.props[k];
+                                            if (k === 'E-MAIL') val = '<a href="mailto:' + val + '">' + val + '</a>';
+                                            if (k === 'SITE') {
+                                                const href = val.startsWith('http') ? val : 'https://' + val;
+                                                val = '<a href="' + href + '" target="_blank">' + val + '</a>';
+                                            }
+                                            html += '<tr><td><strong>' + fieldLabelsMap[k] + ':</strong></td><td>' + val + '</td></tr>';
+                                        }
+                                    });
+                                    html += '</table>';
+                                    popupContent.innerHTML = html;
+                                    overlayPopup.setPosition(center);
+                                }
+                            }, 650);
+                        }
+                    });
+
+                    resultsBox.appendChild(div);
+                });
+            }
+
+            btnExecute.addEventListener('click', runSearch);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') runSearch();
+            });
+            btnClear.addEventListener('click', function() {
+                layerSelect.value = 'ALL';
+                updateFieldOptions();
+                searchInput.value = '';
+                resultsBox.innerHTML = '<div class="pnud-result-count">Digite ou selecione uma camada para consultar.</div>';
+            });
+
+            updateFieldOptions();
+        })();
+        </script>
+    </body>
+</html>
