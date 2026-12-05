@@ -8,7 +8,6 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
         <link rel="stylesheet" href="resources/fontawesome-all.min.css">
-        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link href="resources/ol-geocoder.min.css" rel="stylesheet">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
@@ -46,10 +45,7 @@
             z-index: 1001;
             flex-shrink: 0;
         }
-        .banner-container a {
-            display: block;
-            width: 100%;
-        }
+        .banner-container a { display: block; width: 100%; }
         .banner-container img {
             width: 100%;
             height: auto;
@@ -78,15 +74,8 @@
             flex-shrink: 0;
             z-index: 1001;
         }
-        footer a {
-            text-decoration: none;
-            color: var(--pnud-verde-medio);
-            font-weight: 600;
-        }
-        footer a:hover {
-            text-decoration: underline;
-            color: var(--pnud-verde-escuro);
-        }
+        footer a { text-decoration: none; color: var(--pnud-verde-medio); font-weight: 600; }
+        footer a:hover { text-decoration: underline; color: var(--pnud-verde-escuro); }
 
         /* Controles OpenLayers */
         .ol-control {
@@ -108,18 +97,9 @@
             background-color: var(--pnud-verde-escuro) !important;
             color: #ffffff !important;
         }
-        .ol-zoom {
-            top: 0.6em !important;
-            left: 0.6em !important;
-        }
-        .geolocate {
-            top: 4.6em !important;
-            left: 0.6em !important;
-        }
-        .measure-control {
-            top: 6.9em !important;
-            left: 0.6em !important;
-        }
+        .ol-zoom { top: 0.6em !important; left: 0.6em !important; }
+        .geolocate { top: 4.6em !important; left: 0.6em !important; }
+        .measure-control { top: 6.9em !important; left: 0.6em !important; }
         .ol-geocoder.gcd-gl-container {
             top: 9.2em !important;
             left: 0.6em !important;
@@ -127,24 +107,18 @@
             height: 2.1em !important;
         }
         .ol-geocoder .gcd-gl-control {
-            width: 2.1em !important;
-            height: 2.1em !important;
+            width: 2.1em !important; height: 2.1em !important;
             background-color: rgba(255,255,255,0.9) !important;
             border-radius: 4px !important;
         }
-        .ol-geocoder .gcd-gl-expanded {
-            width: 17em !important;
-            height: 2.2em !important;
-        }
+        .ol-geocoder .gcd-gl-expanded { width: 17em !important; height: 2.2em !important; }
         .ol-geocoder .gcd-gl-btn {
-            width: 1.4em !important;
-            height: 1.4em !important;
-            top: 0.25em !important;
-            background-image: none !important;
+            width: 1.4em !important; height: 1.4em !important;
+            top: 0.25em !important; background-image: none !important;
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" posicionado logo abaixo dos botões de zoom (conforme sua indicação) */
+        /* Botão "i" logo abaixo da lupa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -152,28 +126,18 @@
             z-index: 1000;
         }
         .pnud-tool-btn {
-            width: 30px;
-            height: 30px;
-            background-color: #ffffff;
-            color: var(--pnud-verde-escuro);
-            border: 1.5px solid var(--pnud-verde-medio);
-            border-radius: 4px;
-            font-family: Georgia, serif;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
-            transition: all 0.2s ease;
+            width: 30px; height: 30px;
+            background-color: #ffffff; color: var(--pnud-verde-escuro);
+            border: 1.5px solid var(--pnud-verde-medio); border-radius: 4px;
+            font-family: Georgia, serif; font-weight: bold; font-size: 16px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.2); transition: all 0.2s ease;
         }
         .pnud-tool-btn:hover, .pnud-tool-btn.active {
-            background-color: var(--pnud-verde-escuro);
-            color: #ffffff;
+            background-color: var(--pnud-verde-escuro); color: #ffffff;
         }
 
-        /* Painel de Consulta de Feições posicionado AO LADO da barra de ferramentas (conforme seta vermelha) */
+        /* Painel de Consulta de Feições (ao lado da barra de ferramentas à esquerda) */
         .pnud-search-panel {
             position: absolute;
             top: 0.6em;
@@ -202,139 +166,94 @@
             cursor: pointer;
             user-select: none;
         }
-        .pnud-search-header span i {
-            margin-right: 6px;
-            color: var(--pnud-verde-medio);
-        }
+        .pnud-search-header span i { margin-right: 6px; color: var(--pnud-verde-medio); }
         .pnud-toggle-icon {
-            background: none;
-            border: none;
-            color: var(--pnud-verde-escuro);
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            padding: 0 4px;
+            background: none; border: none; color: var(--pnud-verde-escuro);
+            font-weight: bold; font-size: 14px; cursor: pointer; padding: 0 4px;
         }
-        .pnud-search-body {
-            padding: 10px 11px;
-            display: block;
-        }
-        .pnud-search-panel.minimized .pnud-search-body {
-            display: none;
-        }
-        .pnud-form-group {
-            margin-bottom: 8px;
-        }
+        .pnud-search-body { padding: 10px 11px; display: block; }
+        .pnud-search-panel.minimized .pnud-search-body { display: none; }
+        .pnud-form-group { margin-bottom: 8px; }
         .pnud-form-group label {
-            display: block;
-            font-weight: 600;
-            color: var(--pnud-verde-escuro);
-            margin-bottom: 3px;
-            font-size: 11.5px;
+            display: block; font-weight: 600; color: var(--pnud-verde-escuro);
+            margin-bottom: 3px; font-size: 11.5px;
         }
         .pnud-select {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 6px 8px;
-            border: 1px solid #bfd1c5;
-            border-radius: 4px;
-            font-size: 12px;
-            font-family: inherit;
-            color: #222;
-            background-color: #ffffff;
-            outline: none;
+            width: 100%; box-sizing: border-box; padding: 6px 8px;
+            border: 1px solid #bfd1c5; border-radius: 4px; font-size: 12px;
+            font-family: inherit; color: #222; background-color: #ffffff; outline: none;
         }
         .pnud-select:focus {
             border-color: var(--pnud-verde-medio);
             box-shadow: 0 0 0 2px rgba(35, 132, 67, 0.15);
         }
-        .pnud-search-actions {
-            display: flex;
-            gap: 6px;
-            margin-top: 6px;
-        }
+        .pnud-search-actions { display: flex; gap: 6px; margin-top: 6px; }
         .pnud-btn-primary {
-            flex: 1;
-            background-color: var(--pnud-verde-medio);
-            color: #ffffff;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
+            flex: 1; background-color: var(--pnud-verde-medio); color: #ffffff;
+            border: none; padding: 6px 10px; border-radius: 4px; font-size: 12px;
+            font-weight: 600; cursor: pointer; transition: background 0.2s;
         }
-        .pnud-btn-primary:hover {
-            background-color: var(--pnud-verde-escuro);
-        }
+        .pnud-btn-primary:hover { background-color: var(--pnud-verde-escuro); }
         .pnud-btn-secondary {
-            background-color: #eef3ef;
-            color: var(--pnud-verde-escuro);
-            border: 1px solid #c5d6cb;
-            padding: 6px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            cursor: pointer;
+            background-color: #eef3ef; color: var(--pnud-verde-escuro);
+            border: 1px solid #c5d6cb; padding: 6px 10px; border-radius: 4px;
+            font-size: 12px; cursor: pointer;
         }
-        .pnud-btn-secondary:hover {
-            background-color: #dce7df;
-        }
+        .pnud-btn-secondary:hover { background-color: #dce7df; }
         .pnud-results-box {
-            margin-top: 8px;
-            max-height: 170px;
-            overflow-y: auto;
-            border-top: 1px solid #e2ebe5;
-            padding-top: 5px;
+            margin-top: 8px; max-height: 170px; overflow-y: auto;
+            border-top: 1px solid #e2ebe5; padding-top: 5px;
         }
         .pnud-result-item {
-            padding: 6px 8px;
-            border-radius: 4px;
-            border-bottom: 1px solid #f0f4f1;
-            cursor: pointer;
-            transition: background 0.15s;
+            padding: 6px 8px; border-radius: 4px; border-bottom: 1px solid #f0f4f1;
+            cursor: pointer; transition: background 0.15s;
         }
         .pnud-result-item:hover, .pnud-result-item.selected {
             background-color: var(--pnud-verde-suave);
             border-left: 3px solid var(--pnud-verde-medio);
         }
-        .pnud-result-title {
-            font-weight: bold;
-            color: var(--pnud-verde-escuro);
-            font-size: 12px;
-        }
-        .pnud-result-sub {
-            font-size: 11px;
-            color: #55665c;
-            margin-top: 2px;
-        }
+        .pnud-result-title { font-weight: bold; color: var(--pnud-verde-escuro); font-size: 12px; }
+        .pnud-result-sub { font-size: 11px; color: #55665c; margin-top: 2px; }
         .pnud-result-count {
-            font-size: 11px;
-            color: var(--pnud-verde-medio);
-            font-weight: 600;
-            margin-bottom: 4px;
+            font-size: 11px; color: var(--pnud-verde-medio);
+            font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Painel de Camadas à Direita (LayerSwitcher) */
-        .ol-layerswitcher {
-            top: 0.6em !important;
-            right: 0.6em !important;
-            left: auto !important;
+        /* Painel de Controle de Camadas Personalizado (à Direita) */
+        .pnud-layers-panel {
+            position: absolute;
+            top: 0.6em;
+            right: 0.6em;
+            width: 280px;
+            max-width: calc(100vw - 1.5em);
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid var(--pnud-cinza-borda);
+            border-top: 3px solid var(--pnud-verde-medio);
+            border-radius: 6px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.16);
             z-index: 1000;
+            font-size: 12.5px;
         }
-        .ol-layerswitcher .panel {
-            border: 1px solid var(--pnud-cinza-borda) !important;
-            border-top: 3px solid var(--pnud-verde-medio) !important;
-            border-radius: 6px !important;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.16) !important;
-            font-family: Calibri, sans-serif !important;
-            font-size: 12.5px !important;
-            padding: 8px 12px !important;
-            background: rgba(255, 255, 255, 0.97) !important;
-            max-height: 75vh;
-            overflow-y: auto;
-            display: block !important;
+        .pnud-layers-header {
+            background-color: var(--pnud-verde-suave);
+            color: var(--pnud-verde-escuro);
+            padding: 7px 11px;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--pnud-cinza-borda);
+            border-radius: 4px 4px 0 0;
+            cursor: pointer;
+            user-select: none;
         }
+        .pnud-layers-body { padding: 10px 12px; max-height: 70vh; overflow-y: auto; }
+        .pnud-layer-item {
+            display: flex; align-items: center; margin-bottom: 8px;
+            font-size: 12px; cursor: pointer; color: var(--pnud-texto);
+        }
+        .pnud-layer-item input { margin-right: 8px; cursor: pointer; accent-color: var(--pnud-verde-medio); }
 
         /* Popups */
         .ol-popup {
@@ -343,15 +262,9 @@
             border-top: 4px solid var(--pnud-verde-medio) !important;
             box-shadow: 0 4px 16px rgba(0,0,0,0.22) !important;
             padding: 12px 14px !important;
-            min-width: 240px;
-            max-width: 340px;
-            font-size: 12.5px !important;
+            min-width: 240px; max-width: 340px; font-size: 12.5px !important;
         }
-        .ol-popup-closer {
-            color: var(--pnud-verde-escuro) !important;
-            top: 6px !important;
-            right: 8px !important;
-        }
+        .ol-popup-closer { color: var(--pnud-verde-escuro) !important; top: 6px !important; right: 8px !important; }
         .ol-popup table { width: 100%; border-collapse: collapse; }
         .ol-popup th { text-align: left; color: var(--pnud-verde-escuro); font-size: 13.5px; padding-bottom: 6px; border-bottom: 1px solid var(--pnud-cinza-borda); }
         .ol-popup td { padding: 4px 2px; vertical-align: top; border-bottom: 1px solid #f2f5f3; color: #333; }
@@ -359,21 +272,14 @@
 
         /* Modal "i" */
         .info-modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(18, 42, 28, 0.55);
-            z-index: 2500;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(18, 42, 28, 0.55); z-index: 2500;
             align-items: center; justify-content: center;
         }
         .info-modal-content {
-            background-color: #ffffff;
-            padding: 24px 28px;
-            border-radius: 8px;
-            max-width: 560px; width: 90%;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.28);
-            border-top: 5px solid var(--pnud-verde-medio);
-            position: relative;
+            background-color: #ffffff; padding: 24px 28px; border-radius: 8px;
+            max-width: 560px; width: 90%; box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+            border-top: 5px solid var(--pnud-verde-medio); position: relative;
         }
         .info-modal-close {
             position: absolute; top: 12px; right: 16px;
@@ -401,10 +307,12 @@
 
         <!-- Mapa -->
         <div id="map">
+            <!-- Botão "i" posicionado abaixo da lupa -->
             <div class="pnud-info-control">
                 <button class="pnud-tool-btn" id="openInfoModal" title="Informações sobre o Programa">i</button>
             </div>
 
+            <!-- Painel de Consulta por Feições e Variáveis -->
             <div class="pnud-search-panel" id="pnudSearchPanel">
                 <div class="pnud-search-header" id="toggleSearchPanel" title="Minimizar ou expandir consulta">
                     <span><i class="fas fa-search"></i> Consulta de Feições e Variáveis</span>
@@ -441,6 +349,17 @@
                     <div class="pnud-results-box" id="searchResults">
                         <div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Painel de Camadas Personalizado à Direita -->
+            <div class="pnud-layers-panel" id="pnudLayersPanel">
+                <div class="pnud-layers-header" id="toggleLayersPanel">
+                    <span><i class="fas fa-layer-group"></i> Camadas do Mapa</span>
+                    <button class="pnud-toggle-icon" id="layersToggleIcon" type="button">−</button>
+                </div>
+                <div class="pnud-layers-body" id="pnudLayersBody">
+                    <!-- Preenchido dinamicamente via JS -->
                 </div>
             </div>
 
@@ -524,7 +443,7 @@
                 }
             });
 
-            // 2. Minimizar / Expandir Painel de Consulta
+            // 2. Painéis Minimizáveis (Consulta e Camadas)
             const searchPanel = document.getElementById('pnudSearchPanel');
             const toggleSearchBtn = document.getElementById('toggleSearchPanel');
             const searchToggleIcon = document.getElementById('searchToggleIcon');
@@ -534,7 +453,16 @@
                 searchToggleIcon.innerHTML = searchPanel.classList.contains('minimized') ? '+' : '−';
             });
 
-            // 3. Camada de Destaque Visual (Highlight) para a geometria selecionada na consulta
+            const layersPanel = document.getElementById('pnudLayersPanel');
+            const toggleLayersBtn = document.getElementById('toggleLayersPanel');
+            const layersToggleIcon = document.getElementById('layersToggleIcon');
+
+            toggleLayersBtn.addEventListener('click', function() {
+                layersPanel.classList.toggle('minimized');
+                layersToggleIcon.innerHTML = layersPanel.classList.contains('minimized') ? '+' : '−';
+            });
+
+            // 3. Camada de Destaque Visual (Highlight) para a geometria selecionada
             const highlightSource = new ol.source.Vector();
             const highlightLayer = new ol.layer.Vector({
                 source: highlightSource,
@@ -570,7 +498,7 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro das Camadas e Mapeamento de Chaves Reais (com suporte aos nomes do usuário)
+            // 4. Registro das Camadas e Mapeamento de Chaves Reais
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
@@ -617,6 +545,46 @@
                 'SITE': 'Site',
                 'TIPO': 'Tipo'
             };
+
+            // 5. Montagem Dinâmica do Painel de Camadas à Direita
+            const layersBody = document.getElementById('pnudLayersBody');
+            function buildCustomLayerSwitcher() {
+                if (!layersBody || typeof layersList === 'undefined') return;
+                layersBody.innerHTML = '';
+
+                // Ocultar o layer-switcher nativo do qgis2web caso exista
+                const nativeSwitcher = document.querySelector('.ol-layerswitcher');
+                if (nativeSwitcher) nativeSwitcher.style.display = 'none';
+
+                // Percorre as camadas do mapa de baixo para cima (excluindo baselayers se desejar)
+                layersList.forEach((lyr, idx) => {
+                    if (!lyr) return;
+                    const title = lyr.get('title');
+                    if (!title || title.includes('Mapa base')) return;
+
+                    const div = document.createElement('label');
+                    div.className = 'pnud-layer-item';
+
+                    const chk = document.createElement('input');
+                    chk.type = 'checkbox';
+                    chk.checked = lyr.getVisible();
+
+                    chk.addEventListener('change', function() {
+                        lyr.setVisible(chk.checked);
+                    });
+
+                    const span = document.createElement('span');
+                    span.innerHTML = title;
+
+                    div.appendChild(chk);
+                    div.appendChild(span);
+                    layersBody.appendChild(div);
+                });
+            }
+
+            window.addEventListener('load', function() {
+                setTimeout(buildCustomLayerSwitcher, 400);
+            });
 
             const layerSelect = document.getElementById('layerSelect');
             const fieldSelect = document.getElementById('fieldSelect');
