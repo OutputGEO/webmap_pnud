@@ -3,220 +3,163 @@ ol.proj.get("EPSG:4326").setExtent([-180, -90, 180, 90]);
 
 var wms_layers = [];
 
-// Definição de Mapas Base (Google Maps / Satélite e OSM)
-var baseLayer = new ol.layer.Tile({
+var lyr_GoogleRoad_0 = new ol.layer.Tile({
     'title': 'Mapa base de vias (Google Road)',
     'type': 'base',
-    'source': new ol.source.XYZ({
-        url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-        attributions: 'Map data © Google'
+    'opacity': 1.000000,
+    source: new ol.source.XYZ({
+        attributions: 'Map data © Google',
+        url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}'
     })
 });
 
-var satLayer = new ol.layer.Tile({
-    'title': 'Mapa base de terreno / satélite (Google Satellite)',
+var lyr_GoogleSatellite_1 = new ol.layer.Tile({
+    'title': 'Mapa base de terreno (Google Satellite)',
     'type': 'base',
-    'source': new ol.source.XYZ({
-        url: 'https://mt1.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}',
-        attributions: 'Imagery © Google'
+    'opacity': 1.000000,
+    source: new ol.source.XYZ({
+        attributions: 'Imagery © Google',
+        url: 'https://mt1.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}'
     })
 });
 
-// Camada 1: Grandes Regiões
-var format_GrandesRegies_2 = new ol.format.GeoJSON();
-var features_GrandesRegies_2 = format_GrandesRegies_2.readFeatures(json_GrandesRegies_2, {
+// 1. Estados | Regiões
+var format_EstadosRegioes_2 = new ol.format.GeoJSON();
+var features_EstadosRegioes_2 = format_EstadosRegioes_2.readFeatures(json_EstadosRegioes_2, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
-var jsonSource_GrandesRegies_2 = new ol.source.Vector({
-    features: features_GrandesRegies_2
+var jsonSource_EstadosRegioes_2 = new ol.source.Vector({
+    attributions: ' ',
 });
-var lyr_GrandesRegies_2 = new ol.layer.Vector({
+jsonSource_EstadosRegioes_2.addFeatures(features_EstadosRegioes_2);
+var lyr_EstadosRegioes_2 = new ol.layer.Vector({
     declutter: false,
-    source: jsonSource_GrandesRegies_2, 
-    style: style_GrandesRegies_2,
-    popuplayertitle: 'Grandes Regiões',
+    source: jsonSource_EstadosRegioes_2,
+    style: style_EstadosRegioes_2,
+    popuplayertitle: 'Estados | Regiões',
     interactive: true,
-    title: '<span style="color: #1f5c38; font-weight: bold;"><i class="fas fa-map"></i> Grandes Regiões</span>'
+    title: 'Estados | Regiões<br />' +
+        '<span style="display:inline-block;width:11px;height:11px;background:rgba(0,151,167,0.65);border:1px solid #0097A7;margin:0 5px 0 18px;vertical-align:middle;"></span>Sul<br />' +
+        '<span style="display:inline-block;width:11px;height:11px;background:rgba(85,139,47,0.65);border:1px solid #558B2F;margin:0 5px 0 18px;vertical-align:middle;"></span>Sudeste<br />' +
+        '<span style="display:inline-block;width:11px;height:11px;background:rgba(175,180,43,0.65);border:1px solid #AFB42B;margin:0 5px 0 18px;vertical-align:middle;"></span>Centro-Oeste<br />' +
+        '<span style="display:inline-block;width:11px;height:11px;background:rgba(9,113,56,0.65);border:1px solid #097138;margin:0 5px 0 18px;vertical-align:middle;"></span>Norte<br />' +
+        '<span style="display:inline-block;width:11px;height:11px;background:rgba(124,179,66,0.65);border:1px solid #7CB342;margin:0 5px 0 18px;vertical-align:middle;"></span>Nordeste'
 });
 
-// Camada 2: Unidades Descentralizadas de Reciclagem (UDR)
-var format_UDR_3 = new ol.format.GeoJSON();
-var features_UDR_3 = format_UDR_3.readFeatures(json_UnidadesdescentralizadasdereciclagemUDR_3, {
+// 2. Unidades Descentralizadas de Reciclagem (UDR)
+var format_UnidadesDescentralizadasReciclagem_3 = new ol.format.GeoJSON();
+var features_UnidadesDescentralizadasReciclagem_3 = format_UnidadesDescentralizadasReciclagem_3.readFeatures(json_UnidadesDescentralizadasReciclagem_3, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
-var jsonSource_UDR_3 = new ol.source.Vector({
-    features: features_UDR_3
+var jsonSource_UnidadesDescentralizadasReciclagem_3 = new ol.source.Vector({
+    attributions: ' ',
 });
-var lyr_UDR_3 = new ol.layer.Vector({
+jsonSource_UnidadesDescentralizadasReciclagem_3.addFeatures(features_UnidadesDescentralizadasReciclagem_3);
+var lyr_UnidadesDescentralizadasReciclagem_3 = new ol.layer.Vector({
     declutter: false,
-    source: jsonSource_UDR_3, 
-    style: style_UnidadesdescentralizadasdereciclagemUDR_3_style,
+    source: jsonSource_UnidadesDescentralizadasReciclagem_3,
+    style: style_UnidadesDescentralizadasReciclagem_3,
     popuplayertitle: 'Unidades Descentralizadas de Reciclagem (UDR)',
     interactive: true,
-    title: '<span style="color: #238443; font-weight: bold;"><i class="fas fa-recycle"></i> Unidades Descentralizadas de Reciclagem (UDR)</span>'
+    title: '<img src="images/icon-1.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" /> Unidades Descentralizadas de Reciclagem (UDR)'
 });
 
-// Camada 3: Centrais de Regeneração e Armazenamento (CRA)
-var format_CRA_4 = new ol.format.GeoJSON();
-var features_CRA_4 = format_CRA_4.readFeatures(json_CentraisderegeneraoearmazenamentoCRA_4, {
+// 3. Centrais de Regeneração e Armazenamento (CRA)
+var format_CentraisRegeneracaoArmazenamento_4 = new ol.format.GeoJSON();
+var features_CentraisRegeneracaoArmazenamento_4 = format_CentraisRegeneracaoArmazenamento_4.readFeatures(json_CentraisRegeneracaoArmazenamento_4, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
-var jsonSource_CRA_4 = new ol.source.Vector({
-    features: features_CRA_4
+var jsonSource_CentraisRegeneracaoArmazenamento_4 = new ol.source.Vector({
+    attributions: ' ',
 });
-var lyr_CRA_4 = new ol.layer.Vector({
+jsonSource_CentraisRegeneracaoArmazenamento_4.addFeatures(features_CentraisRegeneracaoArmazenamento_4);
+var lyr_CentraisRegeneracaoArmazenamento_4 = new ol.layer.Vector({
     declutter: false,
-    source: jsonSource_CRA_4, 
-    style: style_CentraisderegeneraoearmazenamentoCRA_4_style,
-    popuplayertitle: 'Centrais de Regeneração e Armazenamento (CRA)',
+    source: jsonSource_CentraisRegeneracaoArmazenamento_4,
+    style: style_CentraisRegeneracaoArmazenamento_4,
+    popuplayertitle: 'Centrais de Regeneração e Armazenamento',
     interactive: true,
-    title: '<span style="color: #1b4d3e; font-weight: bold;"><i class="fas fa-industry"></i> Centrais de Regeneração e Armazenamento (CRA)</span>'
+    title: '<img src="images/icon-2.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" /> Centrais de Regeneração e Armazenamento'
 });
 
-// Camada 4: Manufatura Reversa
+// 4. Manufatura Reversa
 var format_ManufaturaReversa_5 = new ol.format.GeoJSON();
 var features_ManufaturaReversa_5 = format_ManufaturaReversa_5.readFeatures(json_ManufaturaReversa_5, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
 var jsonSource_ManufaturaReversa_5 = new ol.source.Vector({
-    features: features_ManufaturaReversa_5
+    attributions: ' ',
 });
+jsonSource_ManufaturaReversa_5.addFeatures(features_ManufaturaReversa_5);
 var lyr_ManufaturaReversa_5 = new ol.layer.Vector({
     declutter: false,
-    source: jsonSource_ManufaturaReversa_5, 
-    style: style_ManufaturaReversa_5_style,
+    source: jsonSource_ManufaturaReversa_5,
+    style: style_ManufaturaReversa_5,
     popuplayertitle: 'Manufatura Reversa',
     interactive: true,
-    title: '<span style="color: #2d6a4f; font-weight: bold;"><i class="fas fa-cogs"></i> Manufatura Reversa</span>'
+    title: '<img src="images/icon-3.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" /> Manufatura Reversa'
 });
 
-// Camada 5: Incineradores
+// 5. Incinerador
 var format_Incinerador_6 = new ol.format.GeoJSON();
 var features_Incinerador_6 = format_Incinerador_6.readFeatures(json_Incinerador_6, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
 var jsonSource_Incinerador_6 = new ol.source.Vector({
-    features: features_Incinerador_6
+    attributions: ' ',
 });
+jsonSource_Incinerador_6.addFeatures(features_Incinerador_6);
 var lyr_Incinerador_6 = new ol.layer.Vector({
     declutter: false,
-    source: jsonSource_Incinerador_6, 
-    style: style_Incinerador_6_style,
+    source: jsonSource_Incinerador_6,
+    style: style_Incinerador_6,
     popuplayertitle: 'Incinerador',
     interactive: true,
-    title: '<span style="color: #b7094c; font-weight: bold;"><i class="fas fa-fire"></i> Incineradores</span>'
+    title: '<img src="images/icon-4.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;" /> Incinerador'
 });
 
-// Agrupamento de Camadas para o Painel Lateral (LayerSwitcher)
-lyr_GrandesRegies_2.setVisible(true);
-lyr_UDR_3.setVisible(true);
-lyr_CRA_4.setVisible(true);
+lyr_GoogleRoad_0.setVisible(true);
+lyr_GoogleSatellite_1.setVisible(false);
+lyr_EstadosRegioes_2.setVisible(true);
+lyr_UnidadesDescentralizadasReciclagem_3.setVisible(true);
+lyr_CentraisRegeneracaoArmazenamento_4.setVisible(true);
 lyr_ManufaturaReversa_5.setVisible(true);
 lyr_Incinerador_6.setVisible(true);
 
-var group_CamadasPNUD = new ol.layer.Group({
-    layers: [
-        lyr_Incinerador_6, 
-        lyr_ManufaturaReversa_5, 
-        lyr_CRA_4, 
-        lyr_UDR_3, 
-        lyr_GrandesRegies_2
-    ],
-    title: '<span style="font-weight: bold; color: #1f5c38;">Camadas do Programa (PNUD)</span>'
-});
+var layersList = [
+    lyr_GoogleRoad_0,
+    lyr_GoogleSatellite_1,
+    lyr_EstadosRegioes_2,
+    lyr_UnidadesDescentralizadasReciclagem_3,
+    lyr_CentraisRegeneracaoArmazenamento_4,
+    lyr_ManufaturaReversa_5,
+    lyr_Incinerador_6
+];
 
-var group_MapasBase = new ol.layer.Group({
-    layers: [satLayer, baseLayer],
-    title: '<span style="font-weight: bold; color: #444;">Mapas Base</span>'
-});
+// Configuração de Aliases, Imagens e Labels dos Popups (qgis2web)
+lyr_EstadosRegioes_2.set('fieldAliases', {'id': 'ID', 'NOME': 'Estado', 'SIGLA_UF': 'UF', 'REGIAO': 'Região', 'CodUF': 'Código IBGE'});
+lyr_UnidadesDescentralizadasReciclagem_3.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade (UDR)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail'});
+lyr_CentraisRegeneracaoArmazenamento_4.set('fieldAliases', {'id': 'ID', 'NOME': 'Central (CRA)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
+lyr_ManufaturaReversa_5.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
+lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
 
-var layersList = [group_MapasBase, group_CamadasPNUD];
+lyr_EstadosRegioes_2.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'SIGLA_UF': 'TextEdit', 'REGIAO': 'TextEdit', 'CodUF': 'TextEdit'});
+lyr_UnidadesDescentralizadasReciclagem_3.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit'});
+lyr_CentraisRegeneracaoArmazenamento_4.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
+lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
+lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TestEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
-// Definição de Campos e Popups Customizados com Identidade Visual PNUD
-// Cada campo é mapeado para garantir exibição elegante de todos os atributos existentes
+lyr_EstadosRegioes_2.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'SIGLA_UF': 'inline label - always visible', 'REGIAO': 'inline label - always visible', 'CodUF': 'inline label - always visible'});
+lyr_UnidadesDescentralizadasReciclagem_3.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'ENDEREÇO': 'inline label - always visible', 'UF': 'inline label - always visible', 'TELEFONE': 'inline label - always visible', 'E-MAIL': 'inline label - always visible'});
+lyr_CentraisRegeneracaoArmazenamento_4.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'ENDEREÇO': 'inline label - always visible', 'UF': 'inline label - always visible', 'TELEFONE': 'inline label - always visible', 'E-MAIL': 'inline label - always visible', 'SITE': 'inline label - always visible'});
+lyr_ManufaturaReversa_5.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'ENDEREÇO': 'inline label - always visible', 'UF': 'inline label - always visible', 'TELEFONE': 'inline label - always visible', 'E-MAIL': 'inline label - always visible', 'SITE': 'inline label - always visible'});
+lyr_Incinerador_6.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'ENDEREÇO': 'inline label - always visible', 'UF': 'inline label - always visible', 'TELEFONE': 'inline label - always visible', 'E-MAIL': 'inline label - always visible', 'SITE': 'inline label - always visible'});
 
-lyr_GrandesRegies_2.set('fieldAliases', {
-    'fid': 'ID', 
-    'name': 'Região', 
-    'description': 'Descrição'
+lyr_Incinerador_6.on('precompose', function(evt) {
+    evt.context.globalCompositeOperation = 'normal';
 });
-lyr_UDR_3.set('fieldAliases', {
-    'fid': 'ID', 
-    'name': 'Nome da Unidade', 
-    'description': 'Informações e Detalhes'
-});
-lyr_CRA_4.set('fieldAliases', {
-    'fid': 'ID', 
-    'name': 'Central (CRA)', 
-    'description': 'Detalhes Operacionais'
-});
-lyr_ManufaturaReversa_5.set('fieldAliases', {
-    'fid': 'ID', 
-    'name': 'Unidade', 
-    'description': 'Especificações'
-});
-lyr_Incinerador_6.set('fieldAliases', {
-    'fid': 'ID', 
-    'name': 'Instalação', 
-    'description': 'Detalhes do Incinerador'
-});
-
-lyr_GrandesRegies_2.set('fieldImages', {
-    'fid': 'TextEdit', 
-    'name': 'TextEdit', 
-    'description': 'TextEdit'
-});
-lyr_UDR_3.set('fieldImages', {
-    'fid': 'TextEdit', 
-    'name': 'TextEdit', 
-    'description': 'TextEdit'
-});
-lyr_CRA_4.set('fieldImages', {
-    'fid': 'TextEdit', 
-    'name': 'TextEdit', 
-    'description': 'TextEdit'
-});
-lyr_ManufaturaReversa_5.set('fieldImages', {
-    'fid': 'TextEdit', 
-    'name': 'TextEdit', 
-    'description': 'TextEdit'
-});
-lyr_Incinerador_6.set('fieldImages', {
-    'fid': 'TextEdit', 
-    'name': 'TextEdit', 
-    'description': 'TextEdit'
-});
-
-lyr_GrandesRegies_2.set('fieldLabels', {
-    'fid': 'no label', 
-    'name': 'header label', 
-    'description': 'inline label'
-});
-lyr_UDR_3.set('fieldLabels', {
-    'fid': 'no label', 
-    'name': 'header label', 
-    'description': 'inline label'
-});
-lyr_CRA_4.set('fieldLabels', {
-    'fid': 'no label', 
-    'name': 'header label', 
-    'description': 'inline label'
-});
-lyr_ManufaturaReversa_5.set('fieldLabels', {
-    'fid': 'no label', 
-    'name': 'header label', 
-    'description': 'inline label'
-});
-lyr_Incinerador_6.set('fieldLabels', {
-    'fid': 'no label', 
-    'name': 'header label', 
-    'description': 'inline label'
-});
-
-// Aplicação de Autolinker para links automáticos e formatação elegante dos popups
-proj4.defs("EPSG:4326","+proj=longlat +datum=WGS84 +no_defs");
