@@ -141,7 +141,6 @@ var layersList = [
     lyr_Incinerador_6
 ];
 
-// Configuração de Aliases, Imagens e Labels dos Popups (qgis2web)
 lyr_EstadosRegioes_2.set('fieldAliases', {'id': 'ID', 'NOME': 'Estado', 'SIGLA_UF': 'UF', 'REGIAO': 'Região', 'CodUF': 'Código IBGE'});
 lyr_UnidadesDescentralizadasReciclagem_3.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade (UDR)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail'});
 lyr_CentraisRegeneracaoArmazenamento_4.set('fieldAliases', {'id': 'ID', 'NOME': 'Central (CRA)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
@@ -150,9 +149,9 @@ lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO
 
 lyr_EstadosRegioes_2.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'SIGLA_UF': 'TextEdit', 'REGIAO': 'TextEdit', 'CodUF': 'TextEdit'});
 lyr_UnidadesDescentralizadasReciclagem_3.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit'});
-lyr_CentraisRegeneracaoArmazenamento_4.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
+lyr_CentraisRegeneracaoArmazenamento_4.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
-lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TestEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
+lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
 lyr_EstadosRegioes_2.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'SIGLA_UF': 'inline label - always visible', 'REGIAO': 'inline label - always visible', 'CodUF': 'inline label - always visible'});
 lyr_UnidadesDescentralizadasReciclagem_3.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label - always visible', 'ENDEREÇO': 'inline label - always visible', 'UF': 'inline label - always visible', 'TELEFONE': 'inline label - always visible', 'E-MAIL': 'inline label - always visible'});
