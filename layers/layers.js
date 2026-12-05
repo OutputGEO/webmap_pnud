@@ -39,12 +39,7 @@ var lyr_GrandesRegies_2 = new ol.layer.Vector({
     style: style_GrandesRegies_2,
     popuplayertitle: 'Estados | Regiões',
     interactive: true,
-    title: 'Estados | Regiões<br />' +
-        '<span style="display:inline-block;width:11px;height:11px;background:rgba(123,188,102,0.75);border:1px solid #4d9221;margin:0 5px 0 18px;vertical-align:middle;"></span>Sul<br />' +
-        '<span style="display:inline-block;width:11px;height:11px;background:rgba(172,230,115,0.75);border:1px solid #7fbc41;margin:0 5px 0 18px;vertical-align:middle;"></span>Sudeste<br />' +
-        '<span style="display:inline-block;width:11px;height:11px;background:rgba(93,179,104,0.75);border:1px solid #276419;margin:0 5px 0 18px;vertical-align:middle;"></span>Centro-Oeste<br />' +
-        '<span style="display:inline-block;width:11px;height:11px;background:rgba(136,185,81,0.75);border:1px solid #4d9221;margin:0 5px 0 18px;vertical-align:middle;"></span>Norte<br />' +
-        '<span style="display:inline-block;width:11px;height:11px;background:rgba(44,140,73,0.75);border:1px solid #00441b;margin:0 5px 0 18px;vertical-align:middle;"></span>Nordeste'
+    title: 'Estados | Regiões'
 });
 
 // 2. Unidades Descentralizadas de Reciclagem (UDR)
@@ -67,7 +62,7 @@ var lyr_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.layer.Vector({
     style: style_UnidadesdescentralizadasdereciclagemUDR_3,
     popuplayertitle: 'Unidades Descentralizadas de Reciclagem (UDR)',
     interactive: true,
-    title: '<img src="styles/legend/UnidadesdescentralizadasdereciclagemUDR_3.png" style="width:15px;height:15px;vertical-align:middle;margin-right:4px;" /> Unidades Descentralizadas de Reciclagem (UDR)'
+    title: 'Unidades Descentralizadas de Reciclagem (UDR)'
 });
 
 // 3. Centrais de Regeneração e Armazenamento (CRA)
@@ -90,7 +85,7 @@ var lyr_CentraisderegeneraoearmazenamentoCRA_4 = new ol.layer.Vector({
     style: style_CentraisderegeneraoearmazenamentoCRA_4,
     popuplayertitle: 'Centrais de Regeneração e Armazenamento',
     interactive: true,
-    title: '<img src="styles/legend/CentraisderegeneraoearmazenamentoCRA_4.png" style="width:15px;height:15px;vertical-align:middle;margin-right:4px;" /> Centrais de Regeneração e Armazenamento'
+    title: 'Centrais de Regeneração e Armazenamento'
 });
 
 // 4. Manufatura Reversa
@@ -109,7 +104,7 @@ var lyr_ManufaturaReversa_5 = new ol.layer.Vector({
     style: style_ManufaturaReversa_5,
     popuplayertitle: 'Manufatura Reversa',
     interactive: true,
-    title: '<span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #222;background:#fff;text-align:center;line-height:11px;font-size:9px;margin-right:4px;vertical-align:middle;">▦</span> Manufatura Reversa'
+    title: 'Manufatura Reversa'
 });
 
 // 5. Incinerador
@@ -128,7 +123,7 @@ var lyr_Incinerador_6 = new ol.layer.Vector({
     style: style_Incinerador_6,
     popuplayertitle: 'Incinerador',
     interactive: true,
-    title: '<span style="display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #222;background:#fff;text-align:center;line-height:11px;font-size:9px;margin-right:4px;vertical-align:middle;">🏭</span> Incinerador'
+    title: 'Incinerador'
 });
 
 lyr_GoogleRoad_0.setVisible(true);
@@ -157,7 +152,7 @@ lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO
 
 lyr_GrandesRegies_2.set('fieldImages', {'ID': 'Hidden', 'NOME1': 'TextEdit', 'NOME2': 'Hidden', 'SIGLA': 'TextEdit'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'TIPO': 'TextEdit'});
-lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit', 'TIPO': 'TextEdit'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'nome': 'TextEdit', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit', 'TIPO': 'TextEdit'});
 lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
 
