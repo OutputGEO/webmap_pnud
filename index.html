@@ -144,7 +144,7 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" posicionado exatamente abaixo da lupa de pesquisa */
+        /* Botão "i" posicionado logo abaixo dos botões de zoom (conforme sua indicação) */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -173,13 +173,13 @@
             color: #ffffff;
         }
 
-        /* Painel de Consulta por Feições e Variáveis */
+        /* Painel de Consulta de Feições posicionado AO LADO da barra de ferramentas (conforme seta vermelha) */
         .pnud-search-panel {
             position: absolute;
-            top: 14.8em;
-            left: 0.6em;
+            top: 0.6em;
+            left: 3.5em;
             width: 320px;
-            max-width: calc(100vw - 1.5em);
+            max-width: calc(100vw - 5em);
             background: rgba(255, 255, 255, 0.97);
             border: 1px solid var(--pnud-cinza-borda);
             border-top: 3px solid var(--pnud-verde-medio);
@@ -315,14 +315,14 @@
             margin-bottom: 4px;
         }
 
-        /* Correção para forçar a exibição correta do LayerSwitcher nativo à direita */
-        .layer-switcher {
+        /* Painel de Camadas à Direita (LayerSwitcher) */
+        .ol-layerswitcher {
             top: 0.6em !important;
             right: 0.6em !important;
             left: auto !important;
             z-index: 1000;
         }
-        .layer-switcher .panel {
+        .ol-layerswitcher .panel {
             border: 1px solid var(--pnud-cinza-borda) !important;
             border-top: 3px solid var(--pnud-verde-medio) !important;
             border-radius: 6px !important;
@@ -333,6 +333,7 @@
             background: rgba(255, 255, 255, 0.97) !important;
             max-height: 75vh;
             overflow-y: auto;
+            display: block !important;
         }
 
         /* Popups */
@@ -569,7 +570,7 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro das Camadas e Mapeamento de Chaves Reais (conforme o repositório do usuário)
+            // 4. Registro das Camadas e Mapeamento de Chaves Reais (com suporte aos nomes do usuário)
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
@@ -629,7 +630,6 @@
                 if (!info) return [];
                 const src = info.rawSource || (info.layer && typeof info.layer.getSource === 'function' ? info.layer.getSource() : null);
                 if (!src) return [];
-                // Se for fonte clusterizada, pega as feições internas
                 if (typeof src.getSource === 'function' && src.getSource()) {
                     return src.getSource().getFeatures();
                 }
@@ -858,7 +858,7 @@
                 resultsBox.innerHTML = '<div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>';
             });
 
-            // Inicializa as opções na carga da página
+            // Força a atualização inicial das variáveis na carga
             updateFieldOptions();
         })();
         </script>
