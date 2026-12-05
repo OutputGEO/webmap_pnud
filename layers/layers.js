@@ -23,7 +23,7 @@ var lyr_GoogleSatellite_1 = new ol.layer.Tile({
     })
 });
 
-// 1. Estados | Regiões (usa json_GrandesRegies_2 já existente no seu repositório)
+// 1. Estados | Regiões
 var format_GrandesRegies_2 = new ol.format.GeoJSON();
 var features_GrandesRegies_2 = format_GrandesRegies_2.readFeatures(json_GrandesRegies_2, {
     dataProjection: 'EPSG:4326',
@@ -149,7 +149,6 @@ var layersList = [
     lyr_Incinerador_6
 ];
 
-// Aliases, Imagens e Labels dos Popups
 lyr_GrandesRegies_2.set('fieldAliases', {'ID': 'ID', 'NOME1': 'Região', 'NOME2': 'Região (Maiúsculo)', 'SIGLA': 'Sigla'});
 lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'NOME': 'Unidade (UDR)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'TIPO': 'Tipo'});
 lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldAliases', {'id': 'ID', 'nome': 'Município', 'NOME': 'Central (CRA)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site', 'TIPO': 'Tipo'});
