@@ -5,7 +5,7 @@ var style_CentraisderegeneraoearmazenamentoCRA_4 = function(feature, resolution)
     var context = { feature: feature, variables: {} };
     var style = [ new ol.style.Style({
         image: new ol.style.Icon({
-            scale: 0.30,
+            scale: 0.50,
             anchor: [0.5, 0.5],
             anchorXUnits: "fraction",
             anchorYUnits: "fraction",
