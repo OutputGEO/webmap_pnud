@@ -88,7 +88,7 @@
             color: var(--pnud-verde-escuro);
         }
 
-        /* Controles OpenLayers e Posicionamento */
+        /* Controles OpenLayers */
         .ol-control {
             background-color: rgba(255, 255, 255, 0.85) !important;
             border-radius: 4px !important;
@@ -120,8 +120,6 @@
             top: 6.9em !important;
             left: 0.6em !important;
         }
-        
-        /* Lupa de pesquisa de endereço */
         .ol-geocoder.gcd-gl-container {
             top: 9.2em !important;
             left: 0.6em !important;
@@ -146,7 +144,7 @@
             color: var(--pnud-verde-escuro) !important;
         }
 
-        /* Botão "i" posicionado exatamente abaixo da lupa de pesquisa */
+        /* Botão "i" abaixo da lupa */
         .pnud-info-control {
             position: absolute;
             top: 11.6em;
@@ -175,12 +173,12 @@
             color: #ffffff;
         }
 
-        /* Painel de Consulta por Feições */
+        /* Painel de Consulta por Feições e Variáveis */
         .pnud-search-panel {
             position: absolute;
             top: 14.8em;
             left: 0.6em;
-            width: 310px;
+            width: 320px;
             max-width: calc(100vw - 1.5em);
             background: rgba(255, 255, 255, 0.97);
             border: 1px solid var(--pnud-cinza-borda);
@@ -234,7 +232,7 @@
             margin-bottom: 3px;
             font-size: 11.5px;
         }
-        .pnud-select, .pnud-input {
+        .pnud-select {
             width: 100%;
             box-sizing: border-box;
             padding: 6px 8px;
@@ -246,7 +244,7 @@
             background-color: #ffffff;
             outline: none;
         }
-        .pnud-select:focus, .pnud-input:focus {
+        .pnud-select:focus {
             border-color: var(--pnud-verde-medio);
             box-shadow: 0 0 0 2px rgba(35, 132, 67, 0.15);
         }
@@ -284,7 +282,7 @@
         }
         .pnud-results-box {
             margin-top: 8px;
-            max-height: 175px;
+            max-height: 170px;
             overflow-y: auto;
             border-top: 1px solid #e2ebe5;
             padding-top: 5px;
@@ -296,8 +294,9 @@
             cursor: pointer;
             transition: background 0.15s;
         }
-        .pnud-result-item:hover {
+        .pnud-result-item:hover, .pnud-result-item.selected {
             background-color: var(--pnud-verde-suave);
+            border-left: 3px solid var(--pnud-verde-medio);
         }
         .pnud-result-title {
             font-weight: bold;
@@ -316,13 +315,13 @@
             margin-bottom: 4px;
         }
 
-        /* LayerSwitcher à Direita */
-        .ol-layerswitcher {
+        /* Painel de Camadas à Direita (qgis2web usa classe .layer-switcher) */
+        .layer-switcher {
             top: 0.6em !important;
             right: 0.6em !important;
             left: auto !important;
         }
-        .ol-layerswitcher .panel {
+        .layer-switcher .panel {
             border: 1px solid var(--pnud-cinza-borda) !important;
             border-top: 3px solid var(--pnud-verde-medio) !important;
             border-radius: 6px !important;
@@ -333,11 +332,6 @@
             background: rgba(255, 255, 255, 0.97) !important;
             max-height: 75vh;
             overflow-y: auto;
-        }
-        .ol-layerswitcher button {
-            background-color: #ffffff !important;
-            border: 1px solid var(--pnud-cinza-borda) !important;
-            border-radius: 3px !important;
         }
 
         /* Popups */
@@ -405,7 +399,6 @@
 
         <!-- Mapa -->
         <div id="map">
-            <!-- Botão "i" posicionado abaixo da lupa -->
             <div class="pnud-info-control">
                 <button class="pnud-tool-btn" id="openInfoModal" title="Informações sobre o Programa">i</button>
             </div>
@@ -434,15 +427,17 @@
                         </select>
                     </div>
                     <div class="pnud-form-group">
-                        <label for="searchInput">3. Termo de busca:</label>
-                        <input type="text" id="searchInput" class="pnud-input" placeholder="Ex: SP, Recife, Nordeste...">
+                        <label for="valueSelect">3. Selecione o Valor Existente:</label>
+                        <select id="valueSelect" class="pnud-select">
+                            <option value="ALL">-- Todos os valores --</option>
+                        </select>
                     </div>
                     <div class="pnud-search-actions">
-                        <button type="button" class="pnud-btn-primary" id="btnExecuteSearch"><i class="fas fa-search"></i> Buscar</button>
+                        <button type="button" class="pnud-btn-primary" id="btnExecuteSearch"><i class="fas fa-search"></i> Filtrar</button>
                         <button type="button" class="pnud-btn-secondary" id="btnClearSearch">Limpar</button>
                     </div>
                     <div class="pnud-results-box" id="searchResults">
-                        <div class="pnud-result-count">Digite ou selecione uma camada para consultar.</div>
+                        <div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>
                     </div>
                 </div>
             </div>
@@ -480,7 +475,7 @@
             © Todos os direitos reservados.
         </footer>
 
-        <!-- Scripts -->
+        <!-- Scripts base -->
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
@@ -488,15 +483,16 @@
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/ol-geocoder.js"></script>
 
-        <script src="layers/EstadosRegioes_2.js"></script>
-        <script src="layers/UnidadesDescentralizadasReciclagem_3.js"></script>
-        <script src="layers/CentraisRegeneracaoArmazenamento_4.js"></script>
+        <!-- Nomes exatos dos arquivos existentes nas pastas layers/ e styles/ do seu repositório -->
+        <script src="layers/GrandesRegies_2.js"></script>
+        <script src="layers/UnidadesdescentralizadasdereciclagemUDR_3.js"></script>
+        <script src="layers/CentraisderegeneraoearmazenamentoCRA_4.js"></script>
         <script src="layers/ManufaturaReversa_5.js"></script>
         <script src="layers/Incinerador_6.js"></script>
 
-        <script src="styles/EstadosRegioes_2_style.js"></script>
-        <script src="styles/UnidadesDescentralizadasReciclagem_3_style.js"></script>
-        <script src="styles/CentraisRegeneracaoArmazenamento_4_style.js"></script>
+        <script src="styles/GrandesRegies_2_style.js"></script>
+        <script src="styles/UnidadesdescentralizadasdereciclagemUDR_3_style.js"></script>
+        <script src="styles/CentraisderegeneraoearmazenamentoCRA_4_style.js"></script>
         <script src="styles/ManufaturaReversa_5_style.js"></script>
         <script src="styles/Incinerador_6_style.js"></script>
 
@@ -506,6 +502,7 @@
 
         <script>
         (function() {
+            // 1. Modal "i"
             const modal = document.getElementById('infoModal');
             const openBtn = document.getElementById('openInfoModal');
             const closeBtn = document.getElementById('closeInfoModal');
@@ -525,6 +522,7 @@
                 }
             });
 
+            // 2. Minimizar / Expandir Painel de Consulta
             const searchPanel = document.getElementById('pnudSearchPanel');
             const toggleSearchBtn = document.getElementById('toggleSearchPanel');
             const searchToggleIcon = document.getElementById('searchToggleIcon');
@@ -534,48 +532,160 @@
                 searchToggleIcon.innerHTML = searchPanel.classList.contains('minimized') ? '+' : '−';
             });
 
-            // Forçar a abertura do LayerSwitcher (Painel de Camadas) na inicialização
-            window.addEventListener('load', function() {
-                setTimeout(function() {
-                    const switcher = document.querySelector('.ol-layerswitcher');
-                    if (switcher) {
-                        if (!switcher.classList.contains('shown')) {
-                            const btn = switcher.querySelector('button');
-                            if (btn) btn.click();
-                        }
+            // 3. Camada de Destaque Visual (Highlight) para a geometria selecionada na consulta
+            const highlightSource = new ol.source.Vector();
+            const highlightLayer = new ol.layer.Vector({
+                source: highlightSource,
+                zIndex: 999,
+                style: function(feature) {
+                    const geomType = feature.getGeometry().getType();
+                    if (geomType === 'Point' || geomType === 'MultiPoint') {
+                        return [
+                            new ol.style.Style({
+                                image: new ol.style.Circle({
+                                    radius: 18,
+                                    fill: new ol.style.Fill({ color: 'rgba(255, 215, 0, 0.35)' }),
+                                    stroke: new ol.style.Stroke({ color: '#d97706', width: 3 })
+                                })
+                            }),
+                            new ol.style.Style({
+                                image: new ol.style.Circle({
+                                    radius: 7,
+                                    fill: new ol.style.Fill({ color: '#f59e0b' }),
+                                    stroke: new ol.style.Stroke({ color: '#ffffff', width: 2 })
+                                })
+                            })
+                        ];
+                    } else {
+                        return new ol.style.Style({
+                            stroke: new ol.style.Stroke({ color: '#d97706', width: 3.5 }),
+                            fill: new ol.style.Fill({ color: 'rgba(255, 215, 0, 0.30)' })
+                        });
                     }
-                }, 600);
+                }
             });
+            if (typeof map !== 'undefined') {
+                map.addLayer(highlightLayer);
+            }
 
+            // 4. Registro das Camadas e Campos
             const layerRegistry = {
-                'UDR': { label: 'Unidades Descentralizadas de Reciclagem (UDR)', layer: typeof lyr_UnidadesDescentralizadasReciclagem_3 !== 'undefined' ? lyr_UnidadesDescentralizadasReciclagem_3 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL'] },
-                'CRA': { label: 'Centrais de Regeneração e Armazenamento', layer: typeof lyr_CentraisRegeneracaoArmazenamento_4 !== 'undefined' ? lyr_CentraisRegeneracaoArmazenamento_4 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE'] },
-                'MR':  { label: 'Manufatura Reversa', layer: typeof lyr_ManufaturaReversa_5 !== 'undefined' ? lyr_ManufaturaReversa_5 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE'] },
-                'INC': { label: 'Incinerador', layer: typeof lyr_Incinerador_6 !== 'undefined' ? lyr_Incinerador_6 : null, fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE'] },
-                'REG': { label: 'Estados | Regiões', layer: typeof lyr_EstadosRegioes_2 !== 'undefined' ? lyr_EstadosRegioes_2 : null, fields: ['NOME', 'SIGLA_UF', 'REGIAO', 'CodUF'] }
+                'UDR': {
+                    label: 'Unidades Descentralizadas de Reciclagem (UDR)',
+                    layer: typeof lyr_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? lyr_UnidadesdescentralizadasdereciclagemUDR_3 : null,
+                    rawSource: typeof jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 : null,
+                    fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL']
+                },
+                'CRA': {
+                    label: 'Centrais de Regeneração e Armazenamento',
+                    layer: typeof lyr_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? lyr_CentraisderegeneraoearmazenamentoCRA_4 : null,
+                    rawSource: typeof jsonSource_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? jsonSource_CentraisderegeneraoearmazenamentoCRA_4 : null,
+                    fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE']
+                },
+                'MR': {
+                    label: 'Manufatura Reversa',
+                    layer: typeof lyr_ManufaturaReversa_5 !== 'undefined' ? lyr_ManufaturaReversa_5 : null,
+                    rawSource: typeof jsonSource_ManufaturaReversa_5 !== 'undefined' ? jsonSource_ManufaturaReversa_5 : null,
+                    fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE']
+                },
+                'INC': {
+                    label: 'Incinerador',
+                    layer: typeof lyr_Incinerador_6 !== 'undefined' ? lyr_Incinerador_6 : null,
+                    rawSource: typeof jsonSource_Incinerador_6 !== 'undefined' ? jsonSource_Incinerador_6 : null,
+                    fields: ['NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE']
+                },
+                'REG': {
+                    label: 'Estados | Regiões',
+                    layer: typeof lyr_GrandesRegies_2 !== 'undefined' ? lyr_GrandesRegies_2 : null,
+                    rawSource: typeof jsonSource_GrandesRegies_2 !== 'undefined' ? jsonSource_GrandesRegies_2 : null,
+                    fields: ['NOME1', 'SIGLA']
+                }
+            };
+
+            const fieldPrettyNames = {
+                'nome': 'Município',
+                'NOME': 'Nome / Unidade',
+                'NOME1': 'Região',
+                'SIGLA': 'Sigla da Região',
+                'ENDEREÇO': 'Endereço',
+                'UF': 'UF',
+                'TELEFONE': 'Telefone',
+                'E-MAIL': 'E-mail',
+                'SITE': 'Site'
             };
 
             const layerSelect = document.getElementById('layerSelect');
             const fieldSelect = document.getElementById('fieldSelect');
-            const searchInput = document.getElementById('searchInput');
+            const valueSelect = document.getElementById('valueSelect');
             const btnExecute = document.getElementById('btnExecuteSearch');
             const btnClear = document.getElementById('btnClearSearch');
             const resultsBox = document.getElementById('searchResults');
 
+            function getFeaturesFromRegistry(key) {
+                const info = layerRegistry[key];
+                if (!info) return [];
+                const src = info.rawSource || (info.layer ? info.layer.getSource() : null);
+                return src ? src.getFeatures() : [];
+            }
+
+            // Atualiza o 2º seletor (Variáveis existentes na camada)
             function updateFieldOptions() {
-                const selected = layerSelect.value;
+                const selectedLayer = layerSelect.value;
                 fieldSelect.innerHTML = '<option value="ALL">Todos os campos</option>';
-                let fieldsSet = new Set();
-                if (selected === 'ALL') {
-                    Object.values(layerRegistry).forEach(item => item.fields.forEach(f => fieldsSet.add(f)));
-                } else if (layerRegistry[selected]) {
-                    layerRegistry[selected].fields.forEach(f => fieldsSet.add(f));
-                }
-                fieldsSet.forEach(f => {
+                const keys = selectedLayer === 'ALL' ? Object.keys(layerRegistry) : [selectedLayer];
+                const availableFields = new Set();
+
+                keys.forEach(k => {
+                    const feats = getFeaturesFromRegistry(k);
+                    const candidateFields = layerRegistry[k].fields;
+                    feats.forEach(f => {
+                        const props = f.getProperties();
+                        candidateFields.forEach(cf => {
+                            if (props[cf] !== null && props[cf] !== undefined && String(props[cf]).trim() !== '') {
+                                availableFields.add(cf);
+                            }
+                        });
+                    });
+                });
+
+                availableFields.forEach(f => {
                     const opt = document.createElement('option');
                     opt.value = f;
-                    opt.textContent = f;
+                    opt.textContent = fieldPrettyNames[f] || f;
                     fieldSelect.appendChild(opt);
+                });
+
+                updateValueOptions();
+            }
+
+            // Atualiza o 3º seletor com os valores únicos existentes para a camada + variável
+            function updateValueOptions() {
+                const selectedLayer = layerSelect.value;
+                const selectedField = fieldSelect.value;
+                valueSelect.innerHTML = '<option value="ALL">-- Todos os valores --</option>';
+
+                const keys = selectedLayer === 'ALL' ? Object.keys(layerRegistry) : [selectedLayer];
+                const uniqueValues = new Set();
+
+                keys.forEach(k => {
+                    const feats = getFeaturesFromRegistry(k);
+                    const fieldsToInspect = selectedField === 'ALL' ? layerRegistry[k].fields : [selectedField];
+                    feats.forEach(f => {
+                        const props = f.getProperties();
+                        fieldsToInspect.forEach(fld => {
+                            const val = props[fld];
+                            if (val !== null && val !== undefined && String(val).trim() !== '') {
+                                uniqueValues.add(String(val).trim());
+                            }
+                        });
+                    });
+                });
+
+                Array.from(uniqueValues).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(val => {
+                    const opt = document.createElement('option');
+                    opt.value = val;
+                    opt.textContent = val.length > 52 ? val.substring(0, 52) + '...' : val;
+                    valueSelect.appendChild(opt);
                 });
             }
 
@@ -584,36 +694,39 @@
                 runSearch();
             });
 
-            function normalizeText(str) {
-                return (str || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            }
+            fieldSelect.addEventListener('change', function() {
+                updateValueOptions();
+                runSearch();
+            });
+
+            valueSelect.addEventListener('change', function() {
+                runSearch();
+            });
 
             function runSearch() {
                 const selectedLayerKey = layerSelect.value;
                 const selectedField = fieldSelect.value;
-                const query = normalizeText(searchInput.value.trim());
+                const selectedValue = valueSelect.value;
 
                 const keysToSearch = selectedLayerKey === 'ALL' ? Object.keys(layerRegistry) : [selectedLayerKey];
                 let matches = [];
 
                 keysToSearch.forEach(key => {
                     const info = layerRegistry[key];
-                    if (!info || !info.layer) return;
-                    const source = info.layer.getSource();
-                    if (!source) return;
-
-                    source.getFeatures().forEach(feat => {
+                    const feats = getFeaturesFromRegistry(key);
+                    feats.forEach(feat => {
                         const props = feat.getProperties();
                         let isMatch = false;
 
-                        if (!query) {
+                        if (selectedValue === 'ALL') {
                             isMatch = true;
                         } else if (selectedField !== 'ALL') {
-                            const val = normalizeText(props[selectedField]);
-                            if (val.includes(query)) isMatch = true;
+                            if (props[selectedField] !== null && props[selectedField] !== undefined && String(props[selectedField]).trim() === selectedValue) {
+                                isMatch = true;
+                            }
                         } else {
                             for (const f of info.fields) {
-                                if (normalizeText(props[f]).includes(query)) {
+                                if (props[f] !== null && props[f] !== undefined && String(props[f]).trim() === selectedValue) {
                                     isMatch = true;
                                     break;
                                 }
@@ -629,99 +742,112 @@
                 renderResults(matches);
             }
 
+            function focusAndHighlightFeature(item, cardElement) {
+                document.querySelectorAll('.pnud-result-item').forEach(el => el.classList.remove('selected'));
+                if (cardElement) cardElement.classList.add('selected');
+
+                if (item.layer && !item.layer.getVisible()) {
+                    item.layer.setVisible(true);
+                }
+
+                const geom = item.feature.getGeometry();
+                if (!geom || typeof map === 'undefined') return;
+
+                // Destaca a geometria no mapa
+                highlightSource.clear();
+                const cloneFeat = item.feature.clone();
+                highlightSource.addFeature(cloneFeat);
+
+                const extent = geom.getExtent();
+                const center = ol.extent.getCenter(extent);
+
+                if (geom.getType() === 'Point' || geom.getType() === 'MultiPoint') {
+                    map.getView().animate({ center: center, zoom: 13, duration: 650 });
+                } else {
+                    map.getView().fit(extent, { padding: [70, 70, 70, 70], duration: 650, maxZoom: 6 });
+                }
+
+                // Abre o balão (popup) com todos os atributos
+                setTimeout(function() {
+                    const popupContainer = document.getElementById('popup');
+                    const popupContent = document.getElementById('popup-content');
+                    if (popupContent && popupContainer && typeof overlayPopup !== 'undefined') {
+                        const titleText = item.props['NOME'] || item.props['nome'] || item.props['NOME1'] || item.layerLabel;
+                        let html = '<table><tr><th colspan="2">' + titleText + '</th></tr>';
+                        html += '<tr><td><strong>Camada:</strong></td><td>' + item.layerLabel + '</td></tr>';
+                        Object.keys(fieldPrettyNames).forEach(k => {
+                            if (item.props[k] !== null && item.props[k] !== undefined && String(item.props[k]).trim() !== '') {
+                                let val = String(item.props[k]).trim();
+                                if (k === 'E-MAIL' && val.includes('@')) val = '<a href="mailto:' + val + '">' + val + '</a>';
+                                if (k === 'SITE') {
+                                    const href = val.startsWith('http') ? val : 'https://' + val;
+                                    val = '<a href="' + href + '" target="_blank">' + val + '</a>';
+                                }
+                                html += '<tr><td><strong>' + fieldPrettyNames[k] + ':</strong></td><td>' + val + '</td></tr>';
+                            }
+                        });
+                        html += '</table>';
+                        popupContent.innerHTML = html;
+                        popupContainer.style.display = 'block';
+                        overlayPopup.setPosition(center);
+                    }
+                }, 680);
+            }
+
             function renderResults(matches) {
                 resultsBox.innerHTML = '';
                 const countDiv = document.createElement('div');
                 countDiv.className = 'pnud-result-count';
-                countDiv.textContent = matches.length === 1 ? '1 feição encontrada' : matches.length + ' feições encontradas';
+                countDiv.textContent = matches.length === 1 ? '1 feição encontrada (clique para aproximar)' : matches.length + ' feições encontradas (clique para aproximar)';
                 resultsBox.appendChild(countDiv);
 
                 if (matches.length === 0) {
                     const empty = document.createElement('div');
                     empty.className = 'pnud-result-sub';
-                    empty.textContent = 'Nenhum registro encontrado para o filtro informado.';
+                    empty.textContent = 'Nenhum registro encontrado.';
                     resultsBox.appendChild(empty);
                     return;
                 }
 
-                matches.slice(0, 60).forEach(item => {
+                matches.slice(0, 80).forEach(item => {
                     const div = document.createElement('div');
                     div.className = 'pnud-result-item';
 
                     const title = document.createElement('div');
                     title.className = 'pnud-result-title';
-                    title.textContent = item.props['NOME'] || 'Sem nome';
+                    title.textContent = item.props['NOME'] || item.props['nome'] || item.props['NOME1'] || 'Sem nome';
 
                     const sub = document.createElement('div');
                     sub.className = 'pnud-result-sub';
-                    const uf = item.props['UF'] || item.props['SIGLA_UF'] || '';
-                    const reg = item.props['REGIAO'] ? ' • Região ' + item.props['REGIAO'] : '';
-                    const end = item.props['ENDEREÇO'] ? ' • ' + item.props['ENDEREÇO'].substring(0, 48) + (item.props['ENDEREÇO'].length > 48 ? '...' : '') : '';
-                    sub.textContent = item.layerLabel + (uf ? ' (' + uf + ')' : '') + reg + end;
+                    const uf = item.props['UF'] || item.props['SIGLA'] || '';
+                    const end = item.props['ENDEREÇO'] ? ' • ' + item.props['ENDEREÇO'].substring(0, 45) + (item.props['ENDEREÇO'].length > 45 ? '...' : '') : '';
+                    sub.textContent = item.layerLabel + (uf ? ' (' + uf + ')' : '') + end;
 
                     div.appendChild(title);
                     div.appendChild(sub);
 
                     div.addEventListener('click', function() {
-                        if (!item.layer.getVisible()) {
-                            item.layer.setVisible(true);
-                        }
-                        const geom = item.feature.getGeometry();
-                        if (geom && typeof map !== 'undefined') {
-                            const extent = geom.getExtent();
-                            const center = ol.extent.getCenter(extent);
-                            if (geom.getType() === 'Point') {
-                                map.getView().animate({ center: center, zoom: 14, duration: 600 });
-                            } else {
-                                map.getView().fit(extent, { padding: [60, 60, 60, 60], duration: 600, maxZoom: 7 });
-                            }
-                            setTimeout(function() {
-                                const popupContent = document.getElementById('popup-content');
-                                if (popupContent && typeof overlayPopup !== 'undefined') {
-                                    let html = '<table><tr><th colspan="2">' + (item.props['NOME'] || item.layerLabel) + '</th></tr>';
-                                    html += '<tr><td><strong>Camada:</strong></td><td>' + item.layerLabel + '</td></tr>';
-                                    const fieldLabelsMap = {
-                                        'ENDEREÇO': 'Endereço',
-                                        'UF': 'UF',
-                                        'SIGLA_UF': 'UF',
-                                        'REGIAO': 'Região',
-                                        'CodUF': 'Código IBGE',
-                                        'TELEFONE': 'Telefone',
-                                        'E-MAIL': 'E-mail',
-                                        'SITE': 'Site'
-                                    };
-                                    Object.keys(fieldLabelsMap).forEach(k => {
-                                        if (item.props[k]) {
-                                            let val = item.props[k];
-                                            if (k === 'E-MAIL') val = '<a href="mailto:' + val + '">' + val + '</a>';
-                                            if (k === 'SITE') {
-                                                const href = val.startsWith('http') ? val : 'https://' + val;
-                                                val = '<a href="' + href + '" target="_blank">' + val + '</a>';
-                                            }
-                                            html += '<tr><td><strong>' + fieldLabelsMap[k] + ':</strong></td><td>' + val + '</td></tr>';
-                                        }
-                                    });
-                                    html += '</table>';
-                                    popupContent.innerHTML = html;
-                                    overlayPopup.setPosition(center);
-                                }
-                            }, 650);
-                        }
+                        focusAndHighlightFeature(item, div);
                     });
 
                     resultsBox.appendChild(div);
                 });
+
+                // Se houver apenas 1 resultado exato selecionado, centraliza e destaca automaticamente
+                if (matches.length === 1) {
+                    const firstCard = resultsBox.querySelector('.pnud-result-item');
+                    focusAndHighlightFeature(matches[0], firstCard);
+                }
             }
 
             btnExecute.addEventListener('click', runSearch);
-            searchInput.addEventListener('keyup', function(e) {
-                if (e.key === 'Enter') runSearch();
-            });
             btnClear.addEventListener('click', function() {
+                highlightSource.clear();
+                const popupContainer = document.getElementById('popup');
+                if (popupContainer) popupContainer.style.display = 'none';
                 layerSelect.value = 'ALL';
                 updateFieldOptions();
-                searchInput.value = '';
-                resultsBox.innerHTML = '<div class="pnud-result-count">Digite ou selecione uma camada para consultar.</div>';
+                resultsBox.innerHTML = '<div class="pnud-result-count">Selecione uma camada, variável ou valor acima.</div>';
             });
 
             updateFieldOptions();
