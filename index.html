@@ -77,7 +77,7 @@
         footer a { text-decoration: none; color: var(--pnud-verde-medio); font-weight: 600; }
         footer a:hover { text-decoration: underline; color: var(--pnud-verde-escuro); }
 
-        /* Controles OpenLayers */
+        /* Controles OpenLayers e Ocultar elementos nativos conflitantes */
         .ol-control {
             background-color: rgba(255, 255, 255, 0.85) !important;
             border-radius: 4px !important;
@@ -100,6 +100,10 @@
         .ol-zoom { top: 0.6em !important; left: 0.6em !important; }
         .geolocate { top: 4.6em !important; left: 0.6em !important; }
         .measure-control { top: 6.9em !important; left: 0.6em !important; }
+        
+        /* Oculta completamente o botão e painel nativo antigo do qgis2web para evitar conflitos */
+        .ol-layerswitcher { display: none !important; }
+
         .ol-geocoder.gcd-gl-container {
             top: 9.2em !important;
             left: 0.6em !important;
@@ -161,7 +165,7 @@
             align-items: center;
             border-bottom: 1px solid var(--pnud-cinza-borda);
             border-radius: 4px 4px 0 0;
-            cursor: move; /* Indica que o painel pode ser arrastado por aqui */
+            cursor: move;
             user-select: none;
         }
         .pnud-panel-header span i { margin-right: 6px; color: var(--pnud-verde-medio); }
@@ -225,7 +229,7 @@
             font-weight: 600; margin-bottom: 4px;
         }
 
-        /* Lista de Camadas */
+        /* Lista de Camadas no Painel Direito */
         .pnud-layer-item {
             display: flex; align-items: center; margin-bottom: 8px;
             font-size: 12.5px; cursor: pointer; color: var(--pnud-texto); font-weight: 500;
@@ -303,7 +307,7 @@
                 <button class="pnud-tool-btn" id="openInfoModal" title="Informações sobre o Programa">i</button>
             </div>
 
-            <!-- Painel de Consulta Arrastável (ao lado da barra de ferramentas) -->
+            <!-- Painel de Consulta Arrastável -->
             <div class="pnud-draggable-panel" id="pnudSearchPanel" style="top: 10px; left: 55px;">
                 <div class="pnud-panel-header" id="searchHeader">
                     <span><i class="fas fa-search"></i> Consulta de Feições e Variáveis</span>
@@ -419,7 +423,7 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-       <script>
+        <script>
         (function() {
             // 1. Modal "i"
             const modal = document.getElementById('infoModal');
@@ -528,18 +532,18 @@
                 map.addLayer(highlightLayer);
             }
 
-            // 4. Registro de Camadas e Variáveis
+            // 4. Registro robusto usando as variáveis reais dos arquivos JS originais das camadas
             const layerRegistry = {
                 'UDR': {
                     label: 'Unidades Descentralizadas de Reciclagem (UDR)',
-                    layer: typeof lyr_UnidadesDescentralizadasReciclagem_3 !== 'undefined' ? lyr_UnidadesDescentralizadasReciclagem_3 : null,
-                    rawSource: typeof jsonSource_UnidadesDescentralizadasReciclagem_3 !== 'undefined' ? jsonSource_UnidadesDescentralizadasReciclagem_3 : null,
+                    layer: typeof lyr_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? lyr_UnidadesdescentralizadasdereciclagemUDR_3 : null,
+                    rawSource: typeof jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 !== 'undefined' ? jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 : null,
                     fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'TIPO']
                 },
                 'CRA': {
                     label: 'Centrais de Regeneração e Armazenamento',
-                    layer: typeof lyr_CentraisRegeneracaoArmazenamento_4 !== 'undefined' ? lyr_CentraisRegeneracaoArmazenamento_4 : null,
-                    rawSource: typeof jsonSource_CentraisRegeneracaoArmazenamento_4 !== 'undefined' ? jsonSource_CentraisRegeneracaoArmazenamento_4 : null,
+                    layer: typeof lyr_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? lyr_CentraisderegeneraoearmazenamentoCRA_4 : null,
+                    rawSource: typeof jsonSource_CentraisderegeneraoearmazenamentoCRA_4 !== 'undefined' ? jsonSource_CentraisderegeneraoearmazenamentoCRA_4 : null,
                     fields: ['nome', 'NOME', 'ENDEREÇO', 'UF', 'TELEFONE', 'E-MAIL', 'SITE', 'TIPO']
                 },
                 'MR': {
@@ -567,12 +571,13 @@
                 'TIPO': 'Tipo'
             };
 
-            // 5. Preenchimento Robusto do Painel de Camadas à Direita
+            // 5. Preenchimento Automático do Painel de Camadas à Direita
             const layersBody = document.getElementById('pnudLayersBody');
             function buildCustomLayerSwitcher() {
                 if (!layersBody || typeof layersList === 'undefined') return;
                 layersBody.innerHTML = '';
 
+                // Garante que o painel nativo do qgis2web permaneça oculto
                 const nativeSwitcher = document.querySelector('.ol-layerswitcher');
                 if (nativeSwitcher) nativeSwitcher.style.display = 'none';
 
@@ -605,7 +610,7 @@
                 setTimeout(function() {
                     buildCustomLayerSwitcher();
                     updateFieldOptions();
-                }, 500);
+                }, 600);
             });
 
             const layerSelect = document.getElementById('layerSelect');
