@@ -40,43 +40,43 @@ var lyr_EstadosRegioes_2 = new ol.layer.Vector({
     title: 'Estados | Regiões'
 });
 
-// 2. Unidades Descentralizadas de Reciclagem (UDR) - Dados e Simbologia Originais do KMZ
-var format_UnidadesDescentralizadasReciclagem_3 = new ol.format.GeoJSON();
-var features_UnidadesDescentralizadasReciclagem_3 = format_UnidadesDescentralizadasReciclagem_3.readFeatures(json_UnidadesDescentralizadasReciclagem_3, {
+// 2. Unidades Descentralizadas de Reciclagem (UDR) - Variável correta do KML original
+var format_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.format.GeoJSON();
+var features_UnidadesdescentralizadasdereciclagemUDR_3 = format_UnidadesdescentralizadasdereciclagemUDR_3.readFeatures(json_UnidadesdescentralizadasdereciclagemUDR_3, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
-var jsonSource_UnidadesDescentralizadasReciclagem_3 = new ol.source.Vector({ attributions: ' ' });
-jsonSource_UnidadesDescentralizadasReciclagem_3.addFeatures(features_UnidadesDescentralizadasReciclagem_3);
-var cluster_UnidadesDescentralizadasReciclagem_3 = new ol.source.Cluster({
+var jsonSource_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.source.Vector({ attributions: ' ' });
+jsonSource_UnidadesdescentralizadasdereciclagemUDR_3.addFeatures(features_UnidadesdescentralizadasdereciclagemUDR_3);
+var cluster_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.source.Cluster({
     distance: 10,
-    source: jsonSource_UnidadesDescentralizadasReciclagem_3
+    source: jsonSource_UnidadesdescentralizadasdereciclagemUDR_3
 });
-var lyr_UnidadesDescentralizadasReciclagem_3 = new ol.layer.Vector({
+var lyr_UnidadesdescentralizadasdereciclagemUDR_3 = new ol.layer.Vector({
     declutter: false,
-    source: cluster_UnidadesDescentralizadasReciclagem_3,
-    style: style_UnidadesDescentralizadasReciclagem_3,
+    source: cluster_UnidadesdescentralizadasdereciclagemUDR_3,
+    style: style_UnidadesdescentralizadasdereciclagemUDR_3,
     popuplayertitle: 'Unidades Descentralizadas de Reciclagem (UDR)',
     interactive: true,
     title: 'Unidades Descentralizadas de Reciclagem (UDR)'
 });
 
-// 3. Centrais de Regeneração e Armazenamento (CRA) - Dados e Simbologia Originais do KMZ
-var format_CentraisRegeneracaoArmazenamento_4 = new ol.format.GeoJSON();
-var features_CentraisRegeneracaoArmazenamento_4 = format_CentraisRegeneracaoArmazenamento_4.readFeatures(json_CentraisRegeneracaoArmazenamento_4, {
+// 3. Centrais de Regeneração e Armazenamento (CRA) - Variável correta do KML original
+var format_CentraisderegeneraoearmazenamentoCRA_4 = new ol.format.GeoJSON();
+var features_CentraisderegeneraoearmazenamentoCRA_4 = format_CentraisderegeneraoearmazenamentoCRA_4.readFeatures(json_CentraisderegeneraoearmazenamentoCRA_4, {
     dataProjection: 'EPSG:4326',
     featureProjection: 'EPSG:3857'
 });
-var jsonSource_CentraisRegeneracaoArmazenamento_4 = new ol.source.Vector({ attributions: ' ' });
-jsonSource_CentraisRegeneracaoArmazenamento_4.addFeatures(features_CentraisRegeneracaoArmazenamento_4);
-var cluster_CentraisRegeneracaoArmazenamento_4 = new ol.source.Cluster({
+var jsonSource_CentraisderegeneraoearmazenamentoCRA_4 = new ol.source.Vector({ attributions: ' ' });
+jsonSource_CentraisderegeneraoearmazenamentoCRA_4.addFeatures(features_CentraisderegeneraoearmazenamentoCRA_4);
+var cluster_CentraisderegeneraoearmazenamentoCRA_4 = new ol.source.Cluster({
     distance: 10,
-    source: jsonSource_CentraisRegeneracaoArmazenamento_4
+    source: jsonSource_CentraisderegeneraoearmazenamentoCRA_4
 });
-var lyr_CentraisRegeneracaoArmazenamento_4 = new ol.layer.Vector({
+var lyr_CentraisderegeneraoearmazenamentoCRA_4 = new ol.layer.Vector({
     declutter: false,
-    source: cluster_CentraisRegeneracaoArmazenamento_4,
-    style: style_CentraisRegeneracaoArmazenamento_4,
+    source: cluster_CentraisderegeneraoearmazenamentoCRA_4,
+    style: style_CentraisderegeneraoearmazenamentoCRA_4,
     popuplayertitle: 'Centrais de Regeneração e Armazenamento',
     interactive: true,
     title: 'Centrais de Regeneração e Armazenamento'
@@ -119,8 +119,8 @@ var lyr_Incinerador_6 = new ol.layer.Vector({
 lyr_GoogleRoad_0.setVisible(true);
 lyr_GoogleSatellite_1.setVisible(false);
 lyr_EstadosRegioes_2.setVisible(true);
-lyr_UnidadesDescentralizadasReciclagem_3.setVisible(true);
-lyr_CentraisRegeneracaoArmazenamento_4.setVisible(true);
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.setVisible(true);
+lyr_CentraisderegeneraoearmazenamentoCRA_4.setVisible(true);
 lyr_ManufaturaReversa_5.setVisible(true);
 lyr_Incinerador_6.setVisible(true);
 
@@ -128,28 +128,28 @@ var layersList = [
     lyr_GoogleRoad_0,
     lyr_GoogleSatellite_1,
     lyr_EstadosRegioes_2,
-    lyr_UnidadesDescentralizadasReciclagem_3,
-    lyr_CentraisRegeneracaoArmazenamento_4,
+    lyr_UnidadesdescentralizadasdereciclagemUDR_3,
+    lyr_CentraisderegeneraoearmazenamentoCRA_4,
     lyr_ManufaturaReversa_5,
     lyr_Incinerador_6
 ];
 
-// Configuração de Aliases e Propriedades correspondentes ao KMZ original
+// Configuração de Aliases e Propriedades para os popups
 lyr_EstadosRegioes_2.set('fieldAliases', {'ID': 'ID', 'NOME': 'Estado', 'SIGLA_UF': 'UF', 'REGIAO': 'Região', 'CodUF': 'Código IBGE'});
-lyr_UnidadesDescentralizadasReciclagem_3.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade (UDR)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail'});
-lyr_CentraisRegeneracaoArmazenamento_4.set('fieldAliases', {'id': 'ID', 'NOME': 'Central (CRA)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade (UDR)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldAliases', {'id': 'ID', 'NOME': 'Central (CRA)', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
 lyr_ManufaturaReversa_5.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
 lyr_Incinerador_6.set('fieldAliases', {'id': 'ID', 'NOME': 'Unidade', 'ENDEREÇO': 'Endereço', 'UF': 'UF', 'TELEFONE': 'Telefone', 'E-MAIL': 'E-mail', 'SITE': 'Site'});
 
 lyr_EstadosRegioes_2.set('fieldImages', {'ID': 'Hidden', 'NOME': 'TextEdit', 'SIGLA_UF': 'TextEdit', 'REGIAO': 'TextEdit', 'CodUF': 'TextEdit'});
-lyr_UnidadesDescentralizadasReciclagem_3.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit'});
-lyr_CentraisRegeneracaoArmazenamento_4.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
 lyr_ManufaturaReversa_5.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
-lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'TextEdit', 'SITE': 'TextEdit'});
+lyr_Incinerador_6.set('fieldImages', {'id': 'Hidden', 'NOME': 'TextEdit', 'ENDEREÇO': 'TextEdit', 'UF': 'TextEdit', 'TELEFONE': 'TextEdit', 'E-MAIL': 'E-mail', 'SITE': 'TextEdit'});
 
 lyr_EstadosRegioes_2.set('fieldLabels', {'ID': 'hidden field', 'NOME': 'header label', 'SIGLA_UF': 'inline label', 'REGIAO': 'inline label', 'CodUF': 'inline label'});
-lyr_UnidadesDescentralizadasReciclagem_3.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label'});
-lyr_CentraisRegeneracaoArmazenamento_4.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label'});
+lyr_UnidadesdescentralizadasdereciclagemUDR_3.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label'});
+lyr_CentraisderegeneraoearmazenamentoCRA_4.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label'});
 lyr_ManufaturaReversa_5.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label'});
 lyr_Incinerador_6.set('fieldLabels', {'id': 'hidden field', 'NOME': 'header label', 'ENDEREÇO': 'inline label', 'UF': 'inline label', 'TELEFONE': 'inline label', 'E-MAIL': 'inline label', 'SITE': 'inline label'});
 
