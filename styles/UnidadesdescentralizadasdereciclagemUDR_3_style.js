@@ -5,7 +5,7 @@ var style_UnidadesdescentralizadasdereciclagemUDR_3 = function(feature, resoluti
     var context = { feature: feature, variables: {} };
     var style = [ new ol.style.Style({
         image: new ol.style.Icon({
-            scale: 0.10,
+            scale: 0.15,
             anchor: [0.5, 0.5],
             anchorXUnits: "fraction",
             anchorYUnits: "fraction",
