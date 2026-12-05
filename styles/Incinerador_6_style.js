@@ -12,7 +12,7 @@ var style_Incinerador_6 = function(feature, resolution){
             anchor: [0.5, 0.5],
             anchorXUnits: "fraction",
             anchorYUnits: "fraction",
-            scale: 0.25,
+            scale: 0.05,
             src: "https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/styles/legend/logo_incinerador_.png"
         }),
         text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth)
