@@ -14,7 +14,7 @@ var style_UnidadesdescentralizadasdereciclagemUDR_3 = function(feature, resoluti
                   anchor: [0.5, 0.5],
                   anchorXUnits: "fraction",
                   anchorYUnits: "fraction",
-                  src: "styles/legend/logo_HCFCs.png"
+                  src: "https://raw.githubusercontent.com/OutputGEO/webmap_pnud/refs/heads/main/styles/legend/logo_HCFCs.png"
             }),
         text: createTextStyle(feature, resolution, labelText, labelFont, labelFill, placement, bufferColor, bufferWidth)
     })];
