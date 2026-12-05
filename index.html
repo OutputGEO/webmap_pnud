@@ -12,7 +12,6 @@
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <link rel="icon" href="https://raw.githubusercontent.com/OutputGEO/webmap_pnud/main/logo_HCFCs.png" type="image/png">
 
-        <!-- Estilos de Posicionamento das Ferramentas de Busca e Geocodificação -->
         <style>
         .ol-geocoder.gcd-gl-container {
             top: 135px!important;
@@ -130,7 +129,7 @@
         }
         </style>
         
-        <!-- Layout estrutural: Banner 100%, Mapa Flex e Rodapé 100% -->
+        <!-- Layout estrutural PNUD -->
         <style>
         .banner-container {
             width: 100%;
@@ -167,7 +166,7 @@
             text-decoration: underline;
         }
 
-        /* Botão "i" de Contexto e Modal Estilizado PNUD */
+        /* Botão "i" e Modal */
         .info-btn-container {
             position: absolute;
             top: 10px;
@@ -257,7 +256,7 @@
             </a>
         </div>
 
-        <!-- Botão "i" Flutuante ao lado das ferramentas -->
+        <!-- Botão "i" Flutuante -->
         <div class="info-btn-container">
             <button class="info-btn" id="openInfoModal" title="Sobre o Programa e Contexto">i</button>
         </div>
@@ -297,7 +296,7 @@
             2024 © Todos os direitos reservados.
         </footer>
 
-        <!-- Scripts de Dependências e Camadas do QGIS2Web -->
+        <!-- Scripts -->
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="resources/polyfills.js"></script>
         <script src="./resources/functions.js"></script>
@@ -305,22 +304,22 @@
         <script src="./resources/ol-layerswitcher.js"></script>
         <script src="resources/ol-geocoder.js"></script>
         
-        <!-- Importação de todas as camadas vetorizadas -->
+        <!-- Camadas (Verifique se todas as 5 camadas estão exportadas na pasta /layers e chamadas aqui) -->
         <script src="layers/GrandesRegies_2.js"></script>
         <script src="layers/UnidadesdescentralizadasdereciclagemUDR_3.js"></script>
         <script src="layers/CentraisderegeneraoearmazenamentoCRA_4.js"></script>
+        <!-- Adicione abaixo as referências para Manufatura Reversa e Incineradores caso estejam na sua pasta layers/ -->
+        <!-- <script src="layers/ManufaturaReversa_5.js"></script> -->
+        <!-- <script src="layers/Incinerador_6.js"></script> -->
         
-        <!-- Estilos das Camadas -->
         <script src="styles/GrandesRegies_2_style.js"></script>
         <script src="styles/UnidadesdescentralizadasdereciclagemUDR_3_style.js"></script>
         <script src="styles/CentraisderegeneraoearmazenamentoCRA_4_style.js"></script>
         
-        <!-- Gerenciador de Camadas e Caixas de Busca (qgis2web) -->
         <script src="./layers/layers.js" type="text/javascript"></script> 
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>
 
-        <!-- Scripts de Comportamento do Modal e Painéis -->
         <script>
             const modal = document.getElementById('infoModal');
             const btn = document.getElementById('openInfoModal');
@@ -338,15 +337,15 @@
                 }
             }
 
-            // Expande o painel de camadas e caixas de busca por padrão ao carregar
+            // Abre o painel de camadas automaticamente ao carregar
             window.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => {
                     const switcherButton = document.querySelector('.ol-layerswitcher button');
                     const layerPanel = document.querySelector('.ol-layerswitcher');
-                    if (layerPanel && !layerPanel.classList.contains('shown')) {
-                        if (switcherButton) switcherButton.click();
+                    if (layerPanel && !layerPanel.classList.contains('shown') && switcherButton) {
+                        switcherButton.click();
                     }
-                }, 600);
+                }, 500);
             });
         </script>
     </body>
